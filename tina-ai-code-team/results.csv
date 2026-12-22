@@ -1,6 +1,7 @@
+# Tina World Systems
 project,language,original_bytes,tina_bytes,original_test,tina_test,original_median_wall_ms_incl_startup,tina_median_wall_ms_incl_startup,memory,human_readability,ai_navigation_accuracy
-Tina AI Structure,TypeScript,392,756,PASS,PASS,137.613,133.787,UNKNOWN,UNKNOWN,UNKNOWN
-Tina AI Brain,Python,373,743,PASS,PASS,25.786,26.404,UNKNOWN,UNKNOWN,UNKNOWN
-Tina AI Vision,JavaScript,382,707,PASS,PASS,85.466,83.097,UNKNOWN,UNKNOWN,UNKNOWN
-Tina AI Engine,Rust,468,775,PASS,PASS,1.384,1.39,UNKNOWN,UNKNOWN,UNKNOWN
-Tina AI Core,C++,573,929,PASS,PASS,1.896,1.885,UNKNOWN,UNKNOWN,UNKNOWN
+Tina AI Structure,TypeScript,414,778,PASS,PASS,134.854,138.973,UNKNOWN,UNKNOWN,UNKNOWN
+Tina AI Brain,Python,394,764,PASS,PASS,28.362,26.779,UNKNOWN,UNKNOWN,UNKNOWN
+Tina AI Vision,JavaScript,404,729,PASS,PASS,87.894,83.96,UNKNOWN,UNKNOWN,UNKNOWN
+Tina AI Engine,Rust,490,797,PASS,PASS,1.292,1.412,UNKNOWN,UNKNOWN,UNKNOWN
+Tina AI Core,C++,595,951,PASS,PASS,1.965,1.968,UNKNOWN,UNKNOWN,UNKNOWN

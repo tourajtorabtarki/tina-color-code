@@ -1,3 +1,4 @@
+# Tina World Systems
 #!/usr/bin/env python3
 """Shared tests: run Original and Tina of all 5 projects, compare exact output.
 Missing toolchain = BLOCKED, never PASS."""

@@ -1,3 +1,5 @@
+# Tina World Systems
+
 # Tina AI Brain — Python
 
 Brain — clear thinking, clear code.

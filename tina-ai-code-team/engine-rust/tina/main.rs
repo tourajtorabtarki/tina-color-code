@@ -1,3 +1,4 @@
+// Tina World Systems
 // Tina AI Engine — same program, fixed color + stable ID per part.
 // [elm_data | yellow] input data
 fn data() -> [i32; 8] { [3, 1, 4, 1, 5, 9, 2, 6] }

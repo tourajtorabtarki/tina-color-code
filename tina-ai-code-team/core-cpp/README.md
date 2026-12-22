@@ -1,3 +1,5 @@
+# Tina World Systems
+
 # Tina AI Core — C++
 
 Core — power, organized.

@@ -1,3 +1,5 @@
+# Tina World Systems
+
 # Tina AI Structure — TypeScript
 
 Structure — the skeleton every mind can read.

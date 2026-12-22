@@ -1,3 +1,4 @@
+// Tina World Systems
 // Tina AI Structure — same program, fixed color + stable ID per part.
 // [elm_data | yellow] input data
 function data(): number[] { return [3, 1, 4, 1, 5, 9, 2, 6]; }

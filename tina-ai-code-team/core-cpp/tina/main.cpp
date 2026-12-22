@@ -1,3 +1,4 @@
+// Tina World Systems
 // Tina AI Core — same program, fixed color + stable ID per part.
 #include <iostream>
 #include <vector>

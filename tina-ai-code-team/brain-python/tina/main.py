@@ -1,3 +1,4 @@
+# Tina World Systems
 # Tina AI Brain — same program, fixed color + stable ID per part.
 # [elm_data | yellow] input data
 def data():

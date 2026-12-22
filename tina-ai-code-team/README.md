@@ -1,3 +1,5 @@
+# Tina World Systems
+
 # TINA AI CODE TEAM — One Code, Two Minds
 
 Five independent projects, one shared program (count/sum/min/max/even of [3,1,4,1,5,9,2,6]), two versions each: **Original** (standard, unchanged) and **Tina** (same behavior + fixed color, stable ID, AI manifest).
