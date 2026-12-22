@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tina Visual GPS v0.1 — رنگ، شناسه، موقعیت</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#111;color:#f5f5f5}
+header{padding:16px 20px;background:#000;border-bottom:4px solid #ffd400}h1{margin:0;font-size:22px}.sub{color:#ccc;margin-top:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px;background:#1b1b1b}
+.bar button{padding:10px 16px;font-size:15px;border:2px solid #ffd400;background:#000;color:#ffd400;border-radius:10px;cursor:pointer;font-weight:700}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px 20px}@media(max-width:800px){main{grid-template-columns:1fr}}
+.panel{background:#1b1b1b;border:1px solid #333;border-radius:14px;padding:14px}.panel h2{margin:0 0 12px;font-size:18px}
+#stage{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.btn{border:3px solid transparent;border-radius:12px;padding:14px 10px;font-size:17px;font-weight:800;cursor:pointer;color:#000;text-align:center}
+.btn small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.btn.sel{border-color:#fff;outline:3px solid #fff;transform:scale(1.03)}
+#output{margin-top:14px;background:#000;border:2px solid #444;border-radius:12px;padding:14px;font-size:17px;min-height:56px}
+#manifest{direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:12px;white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto}
+footer{padding:0 20px 20px;color:#aaa;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>🧭 Tina Visual GPS v0.1</h1>
+<div class="sub">هر دکمه: رنگ + شناسهٔ ثابت + موقعیت X/Y + جهت قطب‌نما. روی دکمه بزن تا نشانی کاملش را ببینی.</div></header>
+<div class="bar">
+<button id="move-red">🔴 دکمهٔ قرمز را ببر پایین</button>
+<button id="dup-color">🎨 دو دکمه را هم‌رنگ کن</button>
+<button id="download">⬇️ دانلود نقشهٔ AI</button>
+</div>
+<main>
+<section class="panel"><h2>📱 صفحه — ۱۰ دکمهٔ رنگی</h2>
+<div id="stage"></div><div id="output" aria-live="polite">—</div></section>
+<section class="panel"><h2>🤖 نقشهٔ هوش مصنوعی (AI Manifest)</h2><div id="manifest"></div></section>
+</main>
+<footer>شناسه ثابت است؛ با جابه‌جایی، تغییر رنگ یا تغییر اندازهٔ صفحه عوض نمی‌شود. رنگ و موقعیت فقط نشانی‌اند، نه هویت.</footer>
+<script src="visual-gps.js"></script>
+<script>
+"use strict";
+const DEFS=[
+ {id:"red-play",color:"#e53935",name:"پخش",icon:"▶️",code:"function redPlay(){ show('▶️ در حال پخش…'); }"},
+ {id:"orange-pause",color:"#fb8c00",name:"مکث",icon:"⏸️",code:"function orangePause(){ show('⏸️ مکث'); }"},
+ {id:"yellow-next",color:"#ffd400",name:"بعدی",icon:"⏭️",code:"station++; show('⏭️ ایستگاه '+station);"},
+ {id:"green-prev",color:"#43a047",name:"قبلی",icon:"⏮️",code:"station=Math.max(1,station-1);"},
+ {id:"sky-search",color:"#29b6f6",name:"جستجو",icon:"🔍",code:"show('🔍 جستجو: ایستگاه '+station);"},
+ {id:"blue-favorite",color:"#1e88e5",name:"علاقه‌مندی",icon:"❤️",code:"favorites.add(station);"},
+ {id:"purple-voice",color:"#8e24aa",name:"صدا",icon:"🎙️",code:"show('🎙️ بگو: شانزده');"},
+ {id:"pink-record",color:"#ec407a",name:"ضبط",icon:"⏺️",code:"recording=!recording;"},
+ {id:"brown-car",color:"#8d6e63",name:"ماشین",icon:"🚗",code:"show('🚗 حالت ماشین');"},
+ {id:"gray-settings",color:"#9e9e9e",name:"تنظیمات",icon:"⚙️",code:"show('⚙️ تنظیمات');"}];
+let station=1,recording=false;const favorites=new Set();
+const reg=TinaVisualGPS.createRegistry();
+const stage=document.getElementById("stage"),output=document.getElementById("output");
+const nodes={};
+for(const d of DEFS){
+  reg.register({id:d.id,name:d.name,color:d.color,type:"button",parentId:"stage",sourceRef:"visual-gps/index.html#"+d.id});
+  const b=document.createElement("button");b.className="btn";b.dataset.gpsId=d.id;
+  b.style.background=d.color;b.setAttribute("aria-label",d.name+" "+d.id);
+  b.innerHTML=d.icon+" "+d.name+"<small>"+d.id+"</small>";
+  b.onclick=()=>{act(d);select(d.id);};
+  stage.appendChild(b);nodes[d.id]=b;
+}
+function show(t){output.textContent=t;}
+function act(d){
+  if(d.id==="yellow-next")station++;
+  if(d.id==="green-prev")station=Math.max(1,station-1);
+  if(d.id==="blue-favorite")favorites.add(station);
+  if(d.id==="pink-record")recording=!recording;
+  show(d.icon+" "+d.name+" — ایستگاه "+station);
+}
+function refresh(){
+  const p=stage.getBoundingClientRect();
+  const parent={x:p.x,y:p.y,width:p.width,height:p.height};
+  for(const d of DEFS){const r=nodes[d.id].getBoundingClientRect();
+    reg.setRect(d.id,{x:r.x,y:r.y,width:r.width,height:r.height},parent);}
+  document.getElementById("manifest").textContent=JSON.stringify(reg.manifest(),null,1);
+}
+function select(id){
+  refresh();
+  for(const d of DEFS)nodes[d.id].classList.toggle("sel",d.id===id);
+  const e=reg.get(id),pos=e.position,d=DEFS.find(x=>x.id===id);
+  output.innerHTML="🎨 "+e.color+" &nbsp;🆔 "+e.id+"<br>📍 X="+pos.center.x.toFixed(3)+" Y="+pos.center.y.toFixed(3)
+    +" &nbsp;🧭 "+pos.compass+"<br><code dir=ltr>"+d.code+"</code>";
+}
+new ResizeObserver(()=>refresh()).observe(stage);
+window.addEventListener("resize",refresh);
+document.getElementById("move-red").onclick=()=>{
+  stage.appendChild(nodes["red-play"]);refresh();select("red-play");};
+document.getElementById("dup-color").onclick=()=>{
+  reg.update("orange-pause",{color:"#e53935"});
+  nodes["orange-pause"].style.background="#e53935";refresh();
+  const r=reg.identify({color:"#e53935"});
+  show("🎨 دو دکمه قرمز: "+r.status+" — "+(r.matches||[]).map(e=>e.id).join(", "));};
+document.getElementById("download").onclick=()=>{
+  refresh();const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(reg.manifest(),null,2)],{type:"application/json"}));
+  a.download="tina-visual-gps-manifest.json";a.click();};
+refresh();
+</script>
+</body>
+</html>

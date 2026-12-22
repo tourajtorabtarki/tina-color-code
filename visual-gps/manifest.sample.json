@@ -1,0 +1,237 @@
+{
+  "system": "tina-visual-gps",
+  "version": "0.1",
+  "layoutRevision": 20,
+  "elements": [
+    {
+      "id": "red-play",
+      "name": "red-play",
+      "color": "#e53935",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.25,
+          "y": 0.1
+        },
+        "compass": "North-West"
+      },
+      "compass": "North-West",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#red-play"
+      }
+    },
+    {
+      "id": "orange-pause",
+      "name": "orange-pause",
+      "color": "#fb8c00",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0.5,
+        "y": 0,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.75,
+          "y": 0.1
+        },
+        "compass": "North-East"
+      },
+      "compass": "North-East",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#orange-pause"
+      }
+    },
+    {
+      "id": "yellow-next",
+      "name": "yellow-next",
+      "color": "#ffd400",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0,
+        "y": 0.2,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.25,
+          "y": 0.30000000000000004
+        },
+        "compass": "North-West"
+      },
+      "compass": "North-West",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#yellow-next"
+      }
+    },
+    {
+      "id": "green-prev",
+      "name": "green-prev",
+      "color": "#43a047",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0.5,
+        "y": 0.2,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.75,
+          "y": 0.30000000000000004
+        },
+        "compass": "North-East"
+      },
+      "compass": "North-East",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#green-prev"
+      }
+    },
+    {
+      "id": "sky-search",
+      "name": "sky-search",
+      "color": "#29b6f6",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0,
+        "y": 0.4,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.25,
+          "y": 0.5
+        },
+        "compass": "West"
+      },
+      "compass": "West",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#sky-search"
+      }
+    },
+    {
+      "id": "blue-favorite",
+      "name": "blue-favorite",
+      "color": "#1e88e5",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0.5,
+        "y": 0.4,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.75,
+          "y": 0.5
+        },
+        "compass": "East"
+      },
+      "compass": "East",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#blue-favorite"
+      }
+    },
+    {
+      "id": "purple-voice",
+      "name": "purple-voice",
+      "color": "#8e24aa",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0,
+        "y": 0.6,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.25,
+          "y": 0.7
+        },
+        "compass": "South-West"
+      },
+      "compass": "South-West",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#purple-voice"
+      }
+    },
+    {
+      "id": "pink-record",
+      "name": "pink-record",
+      "color": "#ec407a",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0.5,
+        "y": 0.6,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.75,
+          "y": 0.7
+        },
+        "compass": "South-East"
+      },
+      "compass": "South-East",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#pink-record"
+      }
+    },
+    {
+      "id": "brown-car",
+      "name": "brown-car",
+      "color": "#8d6e63",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0,
+        "y": 0.8,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.25,
+          "y": 0.9
+        },
+        "compass": "South-West"
+      },
+      "compass": "South-West",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#brown-car"
+      }
+    },
+    {
+      "id": "gray-settings",
+      "name": "gray-settings",
+      "color": "#9e9e9e",
+      "type": "button",
+      "parentId": "stage",
+      "position": {
+        "x": 0.5,
+        "y": 0.8,
+        "width": 0.5,
+        "height": 0.2,
+        "center": {
+          "x": 0.75,
+          "y": 0.9
+        },
+        "compass": "South-East"
+      },
+      "compass": "South-East",
+      "sourceRef": {
+        "status": "verified",
+        "ref": "visual-gps/index.html#gray-settings"
+      }
+    }
+  ]
+}
