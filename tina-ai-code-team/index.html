@@ -1,6 +1,219 @@
-<!DOCTYPE html><!-- Tina World Systems --><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tina World Systems — TINA AI CODE TEAM — One Code, Two Minds</title><style>body{margin:0;background:#111;color:#fff;font-family:system-ui,sans-serif}header{background:#ffeb3b;color:#000;padding:36px 20px;text-align:center}h1{margin:0;font-size:42px}main{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.card{background:#1d1d1d;border-radius:16px;padding:20px}.lang{color:#ffeb3b;font-weight:800;font-size:20px}a{color:#ffeb3b;font-weight:700}footer{text-align:center;padding:24px;color:#ccc}</style></head><body><header><p style="font-size:28px;font-weight:900;margin:0">Tina World Systems</p><h1>🌻 TINA AI CODE TEAM</h1><p><strong>One Code, Two Minds</strong> — human readability + AI navigation + correct results</p></header><main><section class="card" style="border-top:10px solid #3178c6"><h2>Tina AI Structure</h2><p class="lang">TypeScript</p><p>Original 414 B · Tina 778 B<br>Tests PASS/PASS</p><p><a href="structure-typescript/original/">Original</a> · <a href="structure-typescript/tina/">Tina</a> · <a href="structure-typescript/tina/manifest.json">AI Manifest</a></p></section>
-<section class="card" style="border-top:10px solid #ffd43b"><h2>Tina AI Brain</h2><p class="lang">Python</p><p>Original 394 B · Tina 764 B<br>Tests PASS/PASS</p><p><a href="brain-python/original/">Original</a> · <a href="brain-python/tina/">Tina</a> · <a href="brain-python/tina/manifest.json">AI Manifest</a></p></section>
-<section class="card" style="border-top:10px solid #f7df1e"><h2>Tina AI Vision</h2><p class="lang">JavaScript</p><p>Original 404 B · Tina 729 B<br>Tests PASS/PASS</p><p><a href="vision-javascript/original/">Original</a> · <a href="vision-javascript/tina/">Tina</a> · <a href="vision-javascript/tina/manifest.json">AI Manifest</a></p></section>
-<section class="card" style="border-top:10px solid #dea584"><h2>Tina AI Engine</h2><p class="lang">Rust</p><p>Original 490 B · Tina 797 B<br>Tests PASS/PASS</p><p><a href="engine-rust/original/">Original</a> · <a href="engine-rust/tina/">Tina</a> · <a href="engine-rust/tina/manifest.json">AI Manifest</a></p></section>
-<section class="card" style="border-top:10px solid #659ad2"><h2>Tina AI Core</h2><p class="lang">C++</p><p>Original 595 B · Tina 951 B<br>Tests PASS/PASS</p><p><a href="core-cpp/original/">Original</a> · <a href="core-cpp/tina/">Tina</a> · <a href="core-cpp/tina/manifest.json">AI Manifest</a></p></section>
-</main><footer>Color is an address: 🟨 elm_data · 🟩 elm_calc · 🟦 elm_display<br>Benefit UNKNOWN until measured. Reality decides. — Tina World Systems</footer></body></html>
+<!DOCTYPE html>
+<!-- Tina World Systems -->
+<html lang="fa" dir="rtl" id="root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tina World Systems — تیم کد هوش مصنوعی تینا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;color:#fff;font-family:Tahoma,system-ui,sans-serif;font-size:19px;line-height:1.9}
+header{background:#ffeb3b;color:#000;padding:34px 20px 28px;text-align:center;border-bottom:8px solid #000}
+.company{font-size:30px;font-weight:900;margin:0;letter-spacing:.5px}
+h1{margin:6px 0;font-size:40px;line-height:1.4}
+.tag{font-size:21px;font-weight:700;margin:0}
+.toggle{margin-top:16px}
+.toggle button{font:inherit;font-weight:900;font-size:18px;padding:8px 26px;border:3px solid #000;border-radius:999px;background:#000;color:#ffeb3b;cursor:pointer}
+.toggle button.off{background:#fff;color:#000}
+main{max-width:1080px;margin:auto;padding:22px 18px 10px}
+section{margin:0 0 26px}
+h2{color:#ffeb3b;font-size:29px;margin:0 0 10px}
+.box{background:#fff;color:#000;border:4px solid #ffeb3b;border-radius:18px;padding:18px 22px;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#1d1d1d;border-radius:16px;padding:20px;border-top:10px solid #ffeb3b}
+.card h3{margin:0 0 4px;font-size:23px}
+.lang{color:#ffeb3b;font-weight:800;font-size:20px;margin:0}
+.card p{margin:8px 0}
+a{color:#ffeb3b;font-weight:700}
+.badge{display:inline-block;padding:1px 14px;border-radius:999px;font-weight:900;font-size:16px}
+.pass{background:#2e7d32;color:#fff}
+.unknown{background:#ff9800;color:#000}
+.target{background:#2196f3;color:#fff}
+table{width:100%;border-collapse:collapse;background:#1d1d1d;border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:start;border-bottom:2px solid #333;vertical-align:top}
+th{background:#ffeb3b;color:#000;font-size:20px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.legend span{background:#222;border:2px solid #555;border-radius:999px;padding:4px 18px;font-weight:700}
+.dot{display:inline-block;width:18px;height:18px;border-radius:5px;vertical-align:-3px;margin-inline-end:8px;border:2px solid #000}
+code{direction:ltr;unicode-bidi:embed;background:#000;color:#ffeb3b;padding:1px 8px;border-radius:6px;font-size:17px}
+.honest{background:#000;border:4px dashed #ff9800;border-radius:18px;padding:18px 22px}
+footer{text-align:center;padding:26px 18px 40px;color:#ccc}
+[hidden]{display:none!important}
+@media(max-width:560px){h1{font-size:31px}.company{font-size:25px}body{font-size:18px}}
+</style>
+</head>
+<body>
+<header>
+  <p class="company">Tina World Systems</p>
+  <div id="fa-head">
+    <h1>🌻 تیم کد هوش مصنوعی تینا</h1>
+    <p class="tag">یک کد، دو ذهن — انسان و هوش مصنوعی، بدون گم‌شدن</p>
+  </div>
+  <div id="en-head" hidden>
+    <h1>🌻 TINA AI CODE TEAM</h1>
+    <p class="tag">One Code, Two Minds — human and AI, without getting lost</p>
+  </div>
+  <div class="toggle">
+    <button id="btn-fa" type="button">فارسی</button>
+    <button id="btn-en" type="button" class="off">English</button>
+  </div>
+</header>
+
+<main>
+<!-- ================= فارسی ================= -->
+<div id="fa" lang="fa">
+  <section>
+    <h2>این چیست؟ خیلی ساده</h2>
+    <div class="box">
+      برنامهٔ کامپیوتری معمولاً سیاه‌وسفید است و آدم‌ها و هوش مصنوعی‌ها داخلش گم می‌شوند؛ مثل خانه‌ای که همهٔ اتاق‌هایش یک رنگ‌اند.
+      تینا به هر قسمت برنامه یک <strong>رنگ ثابت</strong> و یک <strong>نشانی ثابت</strong> می‌دهد؛ مثل اینکه بگویی «اتاق قرمز» و همه فوراً پیدایش کنند.
+      <br><strong>رنگ یعنی نشانی.</strong>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#ffeb3b"></i>زرد = داده‌ها <code>elm_data</code></span>
+      <span><i class="dot" style="background:#4caf50"></i>سبز = حساب <code>elm_calc</code></span>
+      <span><i class="dot" style="background:#2196f3"></i>آبی = نمایش نتیجه <code>elm_display</code></span>
+    </div>
+    <p>این قانون در هر پنج زبان یکی است: زبان عوض می‌شود، رنگ و نشانی تینا عوض نمی‌شود. تینا زبان تازه نیست؛ نقشهٔ رنگی روی هر زبان است.</p>
+  </section>
+
+  <section>
+    <h2>پنج پروژهٔ تیم</h2>
+    <p>هر پنج پروژه یک برنامهٔ یکسان‌اند (شمارش و جمع و کمترین و بیشترین و تعداد زوج‌های چند عدد)، هرکدام در یک زبان و در دو نسخه: معمولی و تینا. روی هر لینک بزن تا خودِ کد را ببینی.</p>
+    <div class="grid">
+      <article class="card" style="border-top-color:#3178c6"><h3>ساختار تینا</h3><p class="lang">TypeScript</p><p>معمولی ۴۱۴ بایت · تینا ۷۷۸ بایت<br>تست: قبول / قبول ✅</p><p><a href="structure-typescript/original/">کد معمولی</a> · <a href="structure-typescript/tina/">کد تینا</a> · <a href="structure-typescript/tina/manifest.json">نقشهٔ هوش مصنوعی</a></p></article>
+      <article class="card" style="border-top-color:#ffd43b"><h3>مغز تینا</h3><p class="lang">Python</p><p>معمولی ۳۹۴ بایت · تینا ۷۶۴ بایت<br>تست: قبول / قبول ✅</p><p><a href="brain-python/original/">کد معمولی</a> · <a href="brain-python/tina/">کد تینا</a> · <a href="brain-python/tina/manifest.json">نقشهٔ هوش مصنوعی</a></p></article>
+      <article class="card" style="border-top-color:#f7df1e"><h3>چشم تینا</h3><p class="lang">JavaScript</p><p>معمولی ۴۰۴ بایت · تینا ۷۲۹ بایت<br>تست: قبول / قبول ✅</p><p><a href="vision-javascript/original/">کد معمولی</a> · <a href="vision-javascript/tina/">کد تینا</a> · <a href="vision-javascript/tina/manifest.json">نقشهٔ هوش مصنوعی</a></p></article>
+      <article class="card" style="border-top-color:#dea584"><h3>موتور تینا</h3><p class="lang">Rust</p><p>معمولی ۴۹۰ بایت · تینا ۷۹۷ بایت<br>تست: قبول / قبول ✅</p><p><a href="engine-rust/original/">کد معمولی</a> · <a href="engine-rust/tina/">کد تینا</a> · <a href="engine-rust/tina/manifest.json">نقشهٔ هوش مصنوعی</a></p></article>
+      <article class="card" style="border-top-color:#659ad2"><h3>هستهٔ تینا</h3><p class="lang">C++</p><p>معمولی ۵۹۵ بایت · تینا ۹۵۱ بایت<br>تست: قبول / قبول ✅</p><p><a href="core-cpp/original/">کد معمولی</a> · <a href="core-cpp/tina/">کد تینا</a> · <a href="core-cpp/tina/manifest.json">نقشهٔ هوش مصنوعی</a></p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>تفاوت نسخهٔ معمولی و نسخهٔ تینا</h2>
+    <table>
+      <tr><th>چه چیزی</th><th>نسخهٔ معمولی</th><th>نسخهٔ تینا</th></tr>
+      <tr><td>کار برنامه</td><td>همان حساب</td><td>دقیقاً همان حساب، همان جواب</td></tr>
+      <tr><td>رنگ قسمت‌ها</td><td>ندارد؛ همه سیاه‌وسفید</td><td>هر قسمت رنگ ثابت خودش: زرد، سبز، آبی</td></tr>
+      <tr><td>نشانی هر قسمت</td><td>ندارد؛ باید بگردی</td><td>نشانی ثابت دارد، مثل <code>elm_calc</code></td></tr>
+      <tr><td>نقشه برای هوش مصنوعی</td><td>ندارد</td><td>دارد: فایل نقشه با رنگ، نشانی و جای هر قسمت</td></tr>
+      <tr><td>حجم فایل</td><td>کوچک‌تر</td><td>فعلاً بزرگ‌تر است، چون نشانه و نقشه دارد</td></tr>
+      <tr><td>اجرا</td><td>با ابزار استاندارد همان زبان</td><td>همان ابزار استاندارد؛ چیز اضافه‌ای لازم نیست</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>مزیت‌ها — با صداقت</h2>
+    <div class="grid">
+      <article class="card"><h3>🎯 دقت</h3><p><span class="badge pass">ثابت شد ✅</span></p><p>هر ده نسخه اجرا شدند و جواب دقیقاً یکسان دادند. تینا جواب را عوض نمی‌کند.</p></article>
+      <article class="card"><h3>👀 قابل فهم</h3><p><span class="badge unknown">هنوز UNKNOWN</span></p><p>برای فهم راحت‌تر طراحی شده، ولی هنوز با آدم‌های واقعی اندازه گرفته نشده. تا تست نشود، ادعا نمی‌کنیم.</p></article>
+      <article class="card"><h3>⚡ سرعت</h3><p><span class="badge unknown">هنوز UNKNOWN</span></p><p>سرعت اجرا در این پنج نمونه برتری نشان نداد. پیدا کردن سریع‌تر قسمت‌ها برای انسان و هوش مصنوعی باید با تست جدا ثابت شود.</p></article>
+      <article class="card"><h3>📦 سایز کمتر</h3><p><span class="badge target">هدف، نه نتیجه</span></p><p>نسخه‌های تینا فعلاً بزرگ‌ترند. کوچک‌تر شدن هدف است؛ در یک آزمایش جدا یک برنامهٔ دیگر ۳۹٫۸٪ کوچک شد، ولی آن این برنامه نیست.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>چطور استفاده کنم؟</h2>
+    <p>۱. یک پروژه را انتخاب کن و روی «کد تینا» بزن تا کد رنگی را ببینی.<br>
+    ۲. رنگ را بگو، قسمت را پیدا کن: زرد داده، سبز حساب، آبی نمایش.<br>
+    ۳. هوش مصنوعی از فایل نقشه، همان قسمت را با نشانی‌اش پیدا می‌کند.<br>
+    ۴. برای اجرای تست‌ها: <code>python3 tests/run_tests.py</code></p>
+  </section>
+
+  <section class="honest">
+    <h2>حرف راست</h2>
+    <p>آنچه ثابت شده: هر ده نسخه کار می‌کنند و جواب یکسان می‌دهند. آنچه هنوز ثابت نشده: سرعت بیشتر، فهم راحت‌تر و سایز کمتر. هیچ‌کدام هنوز مستقل تأیید نشده‌اند.
+    <br><strong>واقعیت داور است. — Tina World Systems</strong></p>
+  </section>
+</div>
+
+<!-- ================= English ================= -->
+<div id="en" lang="en" hidden>
+  <section>
+    <h2>What is this? Very simply</h2>
+    <div class="box">
+      Ordinary code is black and white, and people and AIs get lost inside it — like a house where every room is the same color.
+      Tina gives every part of a program a <strong>fixed color</strong> and a <strong>fixed address</strong>: say “the red room” and everyone finds it at once.
+      <br><strong>Color is an address.</strong>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:#ffeb3b"></i>Yellow = data <code>elm_data</code></span>
+      <span><i class="dot" style="background:#4caf50"></i>Green = calculation <code>elm_calc</code></span>
+      <span><i class="dot" style="background:#2196f3"></i>Blue = display <code>elm_display</code></span>
+    </div>
+    <p>The rule is the same in all five languages: the language changes, Tina's color and address do not. Tina is not a new language; it is a color map over any language.</p>
+  </section>
+
+  <section>
+    <h2>The five team projects</h2>
+    <p>All five are the same program (count, sum, min, max, and even-count of a few numbers), each in one language and two versions: Original and Tina. Click a link to see the code itself.</p>
+    <div class="grid">
+      <article class="card" style="border-top-color:#3178c6"><h3>Tina AI Structure</h3><p class="lang">TypeScript</p><p>Original 414 B · Tina 778 B<br>Tests PASS/PASS ✅</p><p><a href="structure-typescript/original/">Original</a> · <a href="structure-typescript/tina/">Tina</a> · <a href="structure-typescript/tina/manifest.json">AI Manifest</a></p></article>
+      <article class="card" style="border-top-color:#ffd43b"><h3>Tina AI Brain</h3><p class="lang">Python</p><p>Original 394 B · Tina 764 B<br>Tests PASS/PASS ✅</p><p><a href="brain-python/original/">Original</a> · <a href="brain-python/tina/">Tina</a> · <a href="brain-python/tina/manifest.json">AI Manifest</a></p></article>
+      <article class="card" style="border-top-color:#f7df1e"><h3>Tina AI Vision</h3><p class="lang">JavaScript</p><p>Original 404 B · Tina 729 B<br>Tests PASS/PASS ✅</p><p><a href="vision-javascript/original/">Original</a> · <a href="vision-javascript/tina/">Tina</a> · <a href="vision-javascript/tina/manifest.json">AI Manifest</a></p></article>
+      <article class="card" style="border-top-color:#dea584"><h3>Tina AI Engine</h3><p class="lang">Rust</p><p>Original 490 B · Tina 797 B<br>Tests PASS/PASS ✅</p><p><a href="engine-rust/original/">Original</a> · <a href="engine-rust/tina/">Tina</a> · <a href="engine-rust/tina/manifest.json">AI Manifest</a></p></article>
+      <article class="card" style="border-top-color:#659ad2"><h3>Tina AI Core</h3><p class="lang">C++</p><p>Original 595 B · Tina 951 B<br>Tests PASS/PASS ✅</p><p><a href="core-cpp/original/">Original</a> · <a href="core-cpp/tina/">Tina</a> · <a href="core-cpp/tina/manifest.json">AI Manifest</a></p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Original vs Tina — the difference</h2>
+    <table>
+      <tr><th>What</th><th>Original</th><th>Tina</th></tr>
+      <tr><td>What it does</td><td>The same calculation</td><td>Exactly the same calculation, same answer</td></tr>
+      <tr><td>Part colors</td><td>None; all black and white</td><td>Each part keeps its fixed color: yellow, green, blue</td></tr>
+      <tr><td>Part address</td><td>None; you search</td><td>Stable address, e.g. <code>elm_calc</code></td></tr>
+      <tr><td>Map for AI</td><td>None</td><td>Manifest file with color, ID, and place of each part</td></tr>
+      <tr><td>File size</td><td>Smaller</td><td>Currently larger — it carries markers and a map</td></tr>
+      <tr><td>Running it</td><td>Standard tools of the language</td><td>The same standard tools; nothing extra needed</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Advantages — honestly</h2>
+    <div class="grid">
+      <article class="card"><h3>🎯 Accuracy</h3><p><span class="badge pass">PROVEN ✅</span></p><p>All ten versions ran and gave exactly the same answer. Tina does not change the result.</p></article>
+      <article class="card"><h3>👀 Understandable</h3><p><span class="badge unknown">UNKNOWN yet</span></p><p>Designed to be easier to follow, but not yet measured with real people. No claim until tested.</p></article>
+      <article class="card"><h3>⚡ Speed</h3><p><span class="badge unknown">UNKNOWN yet</span></p><p>These five samples showed no runtime advantage. Faster part-finding for humans and AIs needs its own controlled test.</p></article>
+      <article class="card"><h3>📦 Smaller size</h3><p><span class="badge target">A target, not a result</span></p><p>Tina versions are currently larger. Smaller is the goal; in a separate experiment a different program shrank 39.8%, but that was not this program.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>How do I use it?</h2>
+    <p>1. Pick a project and click “Tina” to see the colored code.<br>
+    2. Say the color, find the part: yellow data, green calculation, blue display.<br>
+    3. An AI finds the same part by its address in the manifest file.<br>
+    4. Run the tests: <code>python3 tests/run_tests.py</code></p>
+  </section>
+
+  <section class="honest">
+    <h2>The honest word</h2>
+    <p>Proven: all ten versions work and give the same answer. Not yet proven: more speed, easier understanding, smaller size. None is independently verified yet.
+    <br><strong>Reality decides. — Tina World Systems</strong></p>
+  </section>
+</div>
+</main>
+
+<footer>Tina World Systems · رنگ یعنی نشانی · Color is an address<br>Benefit UNKNOWN until measured. Reality decides.</footer>
+
+<script>
+(function(){
+  var root=document.getElementById('root');
+  var fa=document.getElementById('fa'), en=document.getElementById('en');
+  var fah=document.getElementById('fa-head'), enh=document.getElementById('en-head');
+  var bfa=document.getElementById('btn-fa'), ben=document.getElementById('btn-en');
+  function show(lang){
+    var isFa = lang==='fa';
+    fa.hidden=!isFa; en.hidden=isFa; fah.hidden=!isFa; enh.hidden=isFa;
+    root.lang=isFa?'fa':'en'; root.dir=isFa?'rtl':'ltr';
+    bfa.classList.toggle('off',!isFa); ben.classList.toggle('off',isFa);
+    document.title=isFa?'Tina World Systems — تیم کد هوش مصنوعی تینا':'Tina World Systems — TINA AI CODE TEAM';
+  }
+  bfa.addEventListener('click',function(){show('fa')});
+  ben.addEventListener('click',function(){show('en')});
+  show('fa');
+})();
+</script>
+</body>
+</html>
