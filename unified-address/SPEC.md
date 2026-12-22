@@ -1,4 +1,8 @@
-# Tina Unified Address System v0.6 — Specification
+# The Shared Voice of Human & AI Code
+
+## صدای مشترک کد انسان و هوش مصنوعی
+
+### Tina Unified Address System v0.6 — Specification
 
 Status: **ARCHIVED / NOT DEPLOYED**. **Features frozen** (review
 round 4). Benefit: **UNKNOWN** — no controlled human/AI comparison

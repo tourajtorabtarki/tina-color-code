@@ -1,6 +1,8 @@
-# Tina Color Code
+# The Shared Voice of Human & AI Code
 
-**Color is an address.**
+## صدای مشترک کد انسان و هوش مصنوعی
+
+**Tina Address — Color is an address.**
 
 Every part of a program keeps **one fixed color** — the same color in the
 app page, in the code map, in the notes, and in the teaching page. Beside

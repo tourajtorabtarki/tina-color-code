@@ -1,4 +1,8 @@
-# Tina Unified Address System v0.6
+# The Shared Voice of Human & AI Code
+
+## صدای مشترک کد انسان و هوش مصنوعی
+
+### Tina Unified Address System v0.6
 
 ARCHIVED / NOT DEPLOYED. **Features frozen** after review round 4.
 Next step is not more internal tests: `ABC-TEST-PLAN.md` prepares
