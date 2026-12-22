@@ -1,5 +1,12 @@
 # Tina Unified Address v0.5 — Change Integrity Audit
 
+> **HISTORICAL — v0.5 only, not Claude's audit.** This is Muse2's
+> separate v0.5 audit. It uses `PARTIAL` grades, which the
+> PASS / FAIL / UNKNOWN rule excludes, so its grades must not be
+> mixed with Claude's change-integrity audit (7 PASS / 9 FAIL on
+> v0.5; 8 PASS / 8 FAIL after the v0.6 deletion fix). Kept as
+> history; the deletion bug it found is fixed in v0.6.
+
 Director: Touraj Torabtarki · Reviewer: Microsoft Copilot ·
 Implementation under audit: Muse2 · Date: 2026-12-21
 

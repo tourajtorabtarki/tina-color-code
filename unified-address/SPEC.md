@@ -59,7 +59,13 @@ tests will not answer that question.
   (they stay invalidated if the element returns, until reassessed);
   a missing item's manifest evidence is `UNKNOWN`, its
   `screenCheck` disagrees, and no manifest spanning the deletion
-  reads `current`.
+  reads `current`. Final v0.6 reviewer gap, same freeze:
+  `identify()` by ID for a screen-deleted item returns `missing`,
+  not `ok` (final regression written first, **0/3**, then **3/3**);
+  `CHANGE-INTEGRITY-AUDIT.md` is labeled historical v0.5 — its
+  `PARTIAL` grades are excluded by the PASS/FAIL/UNKNOWN rule and
+  must not be mixed with Claude's audit. **v0.6 is frozen here**;
+  next is the A/B/C test, not another review round.
 
 ## What it connects (nothing rebuilt)
 - **Tina Global Code v0.2 Candidate** (original untouched): ID
@@ -143,6 +149,7 @@ window globals and script order (round-2 S1).
 DOM-simulation harness with the same interface bindDom uses live;
 reviewer separately confirmed v0.3/v0.4 load/render/compass in a
 real browser; v0.6 real-browser run UNKNOWN)
+- Final regression: **3/3 PASS** (0/3 against v0.6 as shipped)
 - Deletion regression: **7/7 PASS** (1/7 against v0.5)
 - Review round-4 regression: **6/6 PASS** (0/6 against v0.4)
 - Review round-3 regression: **10/10 PASS** (0/10 against v0.3)

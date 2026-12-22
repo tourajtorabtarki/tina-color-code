@@ -580,6 +580,11 @@
         if (query.compass) m = m.filter(e => e.position && e.position.compass === query.compass);
         if (query.text) m = m.filter(e =>
           (e.text || e.name || "").toLowerCase().includes(query.text.toLowerCase()));
+        /* A registered item deleted from the screen is "missing",
+           never "ok" — an AI checking only the status must not be
+           told a vanished element was identified. */
+        if (m.length === 1 && m[0].positionSource === "missing-from-dom")
+          return { status: "missing", element: snapshot(m[0]) };
         if (m.length === 1) return { status: "ok", element: snapshot(m[0]) };
         if (m.length === 0) return { status: "not-found", matches: [] };
         return { status: "ambiguous", matches: m.map(snapshot) };
