@@ -102,6 +102,26 @@ plan: [GAP-ANALYSIS.md](GAP-ANALYSIS.md).
   and the manifest are.
 - Language packs change text only; colors and code come from the source.
 
+## Tina World Systems — Tina Color Dictionary (the Dam)
+
+**Tina World Systems** — one complete file, no ZIP and no second file:
+[color-dictionary/index.html](color-dictionary/index.html). Open it in a
+browser. Ten buttons, each with a fixed color, a plain label, and a stable
+ID on the button itself. Click a color and its address appears. Yellow is
+Pause, `elm_pause`. Green (Play / Save) and blue (Next / Previous) each
+have two buttons, so the page says **AMBIGUOUS** and does not guess.
+
+Five-AI finding test, 2026-12-22 (find the yellow button's ID; then green):
+Copilot PASS, Claude PASS (and found a flaw in the earlier file, since
+fixed), Gemini PASS, Grok PASS, ChatGPT did not find the ID. On green,
+Claude, Gemini, and Grok correctly answered ambiguous; Copilot and
+ChatGPT were not tested on green (UNKNOWN). Benefit for everyone:
+**UNKNOWN** — first the test, then the claim.
+
+دیکشنری رنگ تینا — یک فایل کامل، بدون زیپ و بدون فایل دوم. رنگ یعنی
+نشانی: زرد یعنی مکث، `elm_pause`. سبز و آبی هر کدام دو دکمه دارند، پس
+مبهم‌اند و حدس نمی‌زنیم. فایده برای همه هنوز UNKNOWN است.
+
 ## License
 
 MIT — see `LICENSE-MIT`. © 2026 Tina World Systems Corporation.
