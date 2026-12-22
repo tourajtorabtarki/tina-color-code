@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کد رنگی تینا v1.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0b0b;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{background:#ffd400;color:#000;padding:18px;text-align:center}h1{margin:0;font-size:30px}.sub{font-weight:bold}
+main{max-width:1100px;margin:auto;padding:14px}.bar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button{border:0;border-radius:14px;padding:13px 18px;font-size:17px;font-weight:bold;cursor:pointer;background:#ffd400;color:#000}
+button.alt{background:#222;color:#ffd400;border:2px solid #ffd400}button.active{background:#fff;color:#000;outline:4px solid #ffd400}
+.search{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin:14px 0}.search input{width:100%;padding:14px;border-radius:14px;border:2px solid #ffd400;background:#111;color:#fff;font-size:18px}
+.card,.pv{transition:outline-color .15s,box-shadow .15s}.card.traced,.pv.traced{outline:5px solid var(--trace);outline-offset:-5px;box-shadow:0 0 0 3px #000,0 0 24px var(--trace)}
+.pv{cursor:pointer}.pv:focus-visible,.card:focus-visible{outline:5px solid #fff;outline-offset:2px}.callout{display:inline-block;border-radius:999px;padding:3px 10px;margin:4px;background:#000;color:#fff;border:2px solid var(--trace);font-weight:bold}
+.copySection{margin-top:10px}.hiddenSection{display:none!important}
+.card{background:#181818;border:3px solid #333;border-radius:18px;padding:14px;margin:12px 0}
+.row{display:grid;grid-template-columns:54px 1fr;gap:12px;align-items:start}
+.swatch{width:46px;height:46px;border-radius:12px;border:2px solid #fff}
+.name{font-size:21px;font-weight:bold}.explain{color:#ffe66d;line-height:1.9;margin:4px 0 10px}
+.id{display:inline-block;direction:ltr;background:#000;color:#fff;border:1px solid #777;border-radius:999px;padding:3px 10px;font-family:monospace;font-size:14px;margin:4px 0}
+code{display:block;direction:ltr;text-align:left;background:#050505;border-radius:12px;padding:13px;font-size:17px;white-space:pre-wrap;word-break:break-word}
+.controls{display:grid;grid-template-columns:auto 1fr;gap:8px;margin-top:10px;align-items:center}
+input[type=color]{width:54px;height:40px;border:0;background:none}input[type=text]{width:100%;padding:11px;border-radius:10px;border:1px solid #555;background:#111;color:#fff;font-size:16px}
+label{font-size:14px;color:#ddd}
+#preview{border:3px solid #ffd400;border-radius:20px;overflow:hidden;background:#111;margin:16px 0}
+.pv{padding:16px;text-align:center;font-weight:bold;font-size:20px}
+textarea{width:100%;min-height:220px;direction:ltr;text-align:left;background:#050505;color:#d8ffd8;border:2px solid #333;border-radius:14px;padding:14px;font-size:15px}
+.note{color:#ccc;line-height:1.9}.ok{color:#39ff7a;font-weight:bold}.err{color:#ff7777;font-weight:bold}
+@media(max-width:640px){h1{font-size:24px}.row{grid-template-columns:44px 1fr}.swatch{width:38px;height:38px}code{font-size:14px}.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1 id="title">🎨 کد رنگی تینا</h1><div class="sub" id="subtitle"></div></header>
+<main>
+<p class="note" id="intro"></p>
+<div class="bar" aria-label="language">
+<button id="faBtn">فارسی</button>
+<button id="enBtn" class="alt">English</button>
+<button id="importBtn" class="alt"></button>
+<button id="exportPackBtn" class="alt"></button>
+<input id="packFile" type="file" accept=".json,application/json" hidden>
+</div>
+<p class="note" id="packSteps"></p>
+<div class="search"><label id="searchLabel" for="searchInput"></label><input id="searchInput" type="search" autocomplete="off"></div>
+<p class="note" id="searchStatus" role="status"></p>
+<div class="bar">
+<button id="exportBtn"></button>
+<button id="exportManifestBtn" class="alt"></button>
+<button id="copyBtn" class="alt"></button>
+<button id="resetBtn" class="alt"></button>
+</div>
+<div id="sections"></div>
+<h2 id="previewTitle"></h2>
+<div id="preview"></div>
+<h2 id="plainTitle"></h2>
+<textarea id="plain" readonly></textarea>
+<p id="status" class="ok" role="status"></p>
+<p class="note" id="honest"></p>
+</main>
+<script>
+"use strict";
+/* Stable color IDs never change when the explanation language changes.
+   AI and people can always find the same part by colorId. */
+const SECTION_DEFS=[
+ {colorId:"yellow-header",part:"header",color:"#ffd400",code:"header { background: COLOR; color: black; }"},
+ {colorId:"green-playing",part:"playing",color:"#00e650",code:".playing { color: COLOR; }"},
+ {colorId:"purple-background-audio",part:"background",color:"#be78ff",code:"backgroundAudio = true; /* COLOR */"},
+ {colorId:"sky-request-page",part:"request",color:"#50c8ff",code:"requestPage = true; /* COLOR */"},
+ {colorId:"red-voice-listening",part:"voice",color:"#ff2b2b",code:".listening { color: COLOR; }"},
+ {colorId:"gold-car-mode",part:"car",color:"#e6a817",code:".carMode { color: COLOR; }"}
+];
+const BUILTIN_PACKS={
+ fa:{schema:"tina-color-code/language-pack",version:1,language:{code:"fa",name:"فارسی",dir:"rtl"},
+  ui:{title:"🎨 کد رنگی تینا",subtitle:"هر رنگ یک نشانی ثابت دارد؛ توضیح با هر زبان عوض می‌شود",intro:"رنگ و توضیح هر قسمت را با زبان خودت عوض کن؛ شناسهٔ ثابت رنگ برای آدم و هوش مصنوعی همیشه یکی می‌ماند.",importPack:"⬆️ آوردن بستهٔ زبان",exportPack:"⬇️ بردن بستهٔ زبان",packSteps:"بستهٔ زبان در سه قدم: ۱) دکمهٔ آوردن را بزن ۲) فایل JSON را انتخاب کن ۳) تمام؛ بردن بسته فقط یک کلیک است.",exportPlain:"⬇️ دانلود نسخهٔ اجرایی ساده",copyPlain:"نسخهٔ ساده را کپی کن",reset:"رنگ‌های اول",preview:"پیش‌نمایش صفحه",plain:"نسخهٔ اجرایی ساده",color:"رنگ",name:"نام رنگ",explanation:"توضیح این قسمت",label:"نوشتهٔ پیش‌نمایش",honest:"نسخهٔ رنگی برای چشم آدم و هوش مصنوعی است؛ نسخهٔ ساده برای کامپیوتر و فروشگاه.",downloaded:"نسخهٔ اجرایی ساده دانلود شد ✅",copied:"کپی شد ✅",selectCopy:"متن انتخاب شد؛ کپی کن.",resetDone:"رنگ‌های اول برگشت ✅",packImported:"بستهٔ زبان آمد ✅",packExported:"بستهٔ زبان دانلود شد ✅",packError:"این فایل بستهٔ زبان معتبر نیست.",search:"جست‌وجو",searchPlaceholder:"رنگ، نام، توضیح یا شناسه… مثلاً بنفش یا purple-background-audio",searchAll:"هر شش قسمت دیده می‌شود.",searchFound:"قسمت پیدا شد.",searchNone:"قسمتی پیدا نشد.",traceHint:"روی قسمت پیش‌نمایش یا کارت کد بایست یا کلیک کن تا هر دو با یک رنگ روشن شوند.",codeLine:"خط کد",copySection:"🤖 کپی این قسمت برای هوش مصنوعی",sectionCopied:"قسمت برای هوش مصنوعی کپی شد ✅",exportManifest:"⬇️ بردن فهرست هوش مصنوعی",manifestExported:"فهرست هوش مصنوعی دانلود شد ✅"},
+  sections:{
+   "yellow-header":{name:"زرد روشن",explanation:"بالای صفحه، نام رادیو و شمارهٔ کانال",label:"📻 رادیو تینا — کانال ۱۶"},
+   "green-playing":{name:"سبز",explanation:"وصل شد و رادیو در حال پخش است",label:"🟢 در حال پخش"},
+   "purple-background-audio":{name:"بنفش",explanation:"صفحه خاموش می‌شود ولی صدا می‌ماند",label:"🌙 صفحه خاموش، صدا روشن"},
+   "sky-request-page":{name:"آبی آسمانی",explanation:"صفحهٔ درخواست رادیو از مردم",label:"💬 رادیوی درخواستی‌ات را بگو"},
+   "red-voice-listening":{name:"قرمز",explanation:"فرمان صوتی و در حال شنیدن شمارهٔ کانال",label:"🎙️ گوش می‌دهم… شماره را بگو"},
+   "gold-car-mode":{name:"طلایی",explanation:"حالت ماشین، عدد بزرگ کانال و دکمه‌های بزرگ",label:"🚗 حالت ماشین — ۱۶"}}},
+ en:{schema:"tina-color-code/language-pack",version:1,language:{code:"en",name:"English",dir:"ltr"},
+  ui:{title:"🎨 Tina Color Code",subtitle:"Every color has one stable address; explanations can change language",intro:"Change each color and explanation in your own language; the stable color ID stays the same for people and AI.",importPack:"⬆️ Import language pack",exportPack:"⬇️ Export language pack",packSteps:"Language pack in three steps: 1) press Import 2) choose the JSON file 3) done; exporting takes one click.",exportPlain:"⬇️ Download plain executable version",copyPlain:"Copy plain version",reset:"Original colors",preview:"Page preview",plain:"Plain executable version",color:"Color",name:"Color name",explanation:"Explanation of this part",label:"Preview text",honest:"The colored version is for human and AI eyes; the plain version is for computers and stores.",downloaded:"Plain executable version downloaded ✅",copied:"Copied ✅",selectCopy:"Text selected; copy it.",resetDone:"Original colors restored ✅",packImported:"Language pack imported ✅",packExported:"Language pack downloaded ✅",packError:"This file is not a valid language pack.",search:"Search",searchPlaceholder:"Color, name, explanation, or ID… e.g. purple or purple-background-audio",searchAll:"All six sections are visible.",searchFound:"section(s) found.",searchNone:"No section found.",traceHint:"Hover or click a preview part or code card to light both in the same color.",codeLine:"Code line",copySection:"🤖 Copy this section for AI",sectionCopied:"Section copied for AI ✅",exportManifest:"⬇️ Export AI manifest",manifestExported:"AI manifest downloaded ✅"},
+  sections:{
+   "yellow-header":{name:"Bright yellow",explanation:"Top of the page, radio name and channel number",label:"📻 Tina Radio — Channel 16"},
+   "green-playing":{name:"Green",explanation:"Connected and the radio is playing",label:"🟢 Playing"},
+   "purple-background-audio":{name:"Purple",explanation:"The screen turns off but the sound stays",label:"🌙 Screen off, sound on"},
+   "sky-request-page":{name:"Sky blue",explanation:"Page where people request a radio station",label:"💬 Tell us your requested radio"},
+   "red-voice-listening":{name:"Red",explanation:"Voice command, listening for the channel number",label:"🎙️ Listening… say the number"},
+   "gold-car-mode":{name:"Gold",explanation:"Car mode, large channel number and large buttons",label:"🚗 Car mode — 16"}}}
+};
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function defaultState(){const colors={};SECTION_DEFS.forEach(s=>colors[s.colorId]=s.color);return{version:"1.2",lang:"fa",colors:colors,packs:clone(BUILTIN_PACKS)};}
+function loadState(){
+ try{
+  const s=JSON.parse(localStorage.getItem("tina-color-code-v1.2")||localStorage.getItem("tina-color-code-v1.1")||"null");
+  if(s&&s.packs&&s.colors&&s.packs[s.lang]){s.version="1.2";return s;}
+  const old=JSON.parse(localStorage.getItem("tina-color-code")||"null");
+  const fresh=defaultState();
+  if(Array.isArray(old)){
+   old.forEach(o=>{const def=SECTION_DEFS.find(d=>d.part===o.id);if(!def)return;
+    if(/^#[0-9a-f]{6}$/i.test(o.color||""))fresh.colors[def.colorId]=o.color;
+    if(typeof o.fa==="string")fresh.packs.fa.sections[def.colorId].explanation=o.fa;});
+  }
+  return fresh;
+ }catch(e){return defaultState();}
+}
+let state=loadState();
+function save(){try{localStorage.setItem("tina-color-code-v1.2",JSON.stringify(state));}catch(e){}}
+function pack(){return state.packs[state.lang]||state.packs.fa;}
+function t(key){const p=pack();return (p.ui&&p.ui[key])||BUILTIN_PACKS.en.ui[key]||key;}
+function sectionText(def){const p=pack();return (p.sections&&p.sections[def.colorId])||BUILTIN_PACKS.en.sections[def.colorId];}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function manifestData(){
+ const p=pack(),lang=p.language||{code:"en",name:"English",dir:"ltr"};
+ return {schema:"tina-color-code/manifest",version:1,app:"Tina Radio",language:lang,
+  sections:SECTION_DEFS.map((def,index)=>{const text=sectionText(def);return{
+   order:index+1,colorId:def.colorId,part:def.part,color:state.colors[def.colorId],
+   name:text.name,explanation:text.explanation,label:text.label,
+   codeLines:def.code.replaceAll("COLOR",state.colors[def.colorId]).split("\n").map((line,i)=>({line:i+1,text:line}))
+  };})};
+}
+function sectionForAI(def){
+ const manifest=manifestData();
+ return {schema:"tina-color-code/section",version:1,language:manifest.language,
+  section:manifest.sections.find(x=>x.colorId===def.colorId)};
+}
+async function copyText(text,successKey){
+ try{await navigator.clipboard.writeText(text);setStatus(t(successKey));}
+ catch(e){
+  const area=document.createElement("textarea");area.value=text;area.style.position="fixed";area.style.opacity="0";
+  document.body.appendChild(area);area.select();
+  try{document.execCommand("copy");setStatus(t(successKey));}
+  catch(err){setStatus(t("selectCopy"),true);}
+  area.remove();
+ }
+}
+let activeTrace=null,searchQuery="";
+function traceSection(colorId,scrollTarget){
+ activeTrace=colorId;
+ document.querySelectorAll("[data-trace-id]").forEach(el=>{
+  const on=el.dataset.traceId===colorId;
+  el.classList.toggle("traced",on);
+  if(el.classList.contains("pv"))el.setAttribute("aria-pressed",on?"true":"false");
+ });
+ if(scrollTarget){
+  const target=document.querySelector(scrollTarget+'[data-trace-id="'+colorId+'"]');
+  if(target)target.scrollIntoView({behavior:"smooth",block:"center"});
+ }
+}
+function applySearch(){
+ const q=searchQuery.trim().toLocaleLowerCase();
+ let visible=0;
+ SECTION_DEFS.forEach(def=>{
+  const text=sectionText(def);
+  const haystack=[def.colorId,def.part,state.colors[def.colorId],text.name,text.explanation,text.label,def.code].join(" ").toLocaleLowerCase();
+  const show=!q||haystack.includes(q);
+  if(show)visible++;
+  document.querySelectorAll('[data-trace-id="'+def.colorId+'"]').forEach(el=>el.classList.toggle("hiddenSection",!show));
+ });
+ document.getElementById("searchStatus").textContent=!q?t("searchAll")+" "+t("traceHint"):(visible?visible+" "+t("searchFound"):t("searchNone"));
+}
+function plainCode(){
+ const p=pack(),lang=p.language||{code:"en",dir:"ltr"};
+ const manifest=manifestData();
+ const css=SECTION_DEFS.map(def=>def.code.replaceAll("COLOR",state.colors[def.colorId])).filter(x=>x.includes("{")).join("\n");
+ const body=SECTION_DEFS.map(def=>'<section data-color-id="'+def.colorId+'" data-part="'+def.part+'" style="color:'+state.colors[def.colorId]+'">'+escapeHtml(sectionText(def).label)+"</section>").join("\n");
+ return "<!doctype html>\n<html lang=\""+escapeHtml(lang.code)+"\" dir=\""+(lang.dir==="rtl"?"rtl":"ltr")+"\">\n<head><meta charset=\"utf-8\"><title>Tina Radio</title>\n<style>\nbody{background:#111;color:#fff;font-family:Tahoma,Arial,sans-serif;text-align:center}\n"+css+"\n</style></head>\n<body>\n"+body+"\n<script type=\"application/json\" id=\"tina-color-manifest\">"+JSON.stringify(manifest).replaceAll("</","<\\/")+"<\/script>\n<script>\nconst backgroundAudio = true;\nconst requestPage = true;\n<\/script>\n</body></html>\n";
+}
+function setStatus(text,isError){const el=document.getElementById("status");el.textContent=text;el.className=isError?"err":"ok";}
+function render(){
+ const p=pack(),lang=p.language||{code:"en",dir:"ltr"};
+ document.documentElement.lang=lang.code;document.documentElement.dir=lang.dir==="rtl"?"rtl":"ltr";
+ document.title=t("title");
+ document.getElementById("title").textContent=t("title");
+ document.getElementById("subtitle").textContent=t("subtitle");
+ document.getElementById("intro").textContent=t("intro");
+ document.getElementById("importBtn").textContent=t("importPack");
+ document.getElementById("exportPackBtn").textContent=t("exportPack");
+ document.getElementById("packSteps").textContent=t("packSteps");
+ document.getElementById("searchLabel").textContent=t("search");
+ const searchInput=document.getElementById("searchInput");
+ searchInput.placeholder=t("searchPlaceholder");searchInput.value=searchQuery;
+ document.getElementById("exportBtn").textContent=t("exportPlain");
+ document.getElementById("exportManifestBtn").textContent=t("exportManifest");
+ document.getElementById("copyBtn").textContent=t("copyPlain");
+ document.getElementById("resetBtn").textContent=t("reset");
+ document.getElementById("previewTitle").textContent=t("preview");
+ document.getElementById("plainTitle").textContent=t("plain");
+ document.getElementById("honest").textContent=t("honest");
+ document.getElementById("faBtn").className=state.lang==="fa"?"active":"alt";
+ document.getElementById("enBtn").className=state.lang==="en"?"active":"alt";
+ const box=document.getElementById("sections");box.innerHTML="";
+ SECTION_DEFS.forEach(def=>{
+  const text=sectionText(def),color=state.colors[def.colorId];
+  const card=document.createElement("section");card.className="card";card.style.borderColor=color;card.style.background=color+"1f";card.style.setProperty("--trace",color);card.dataset.colorId=def.colorId;card.dataset.traceId=def.colorId;card.tabIndex=0;
+  card.innerHTML='<div class="row"><div class="swatch" style="background:'+color+'"></div><div>'+
+   '<div class="name" style="color:'+color+'">'+escapeHtml(text.name)+'</div>'+
+   '<span class="id" title="stable color ID">'+def.colorId+'</span><span class="callout">'+escapeHtml(t("codeLine"))+' 1</span>'+
+   '<div class="explain">'+escapeHtml(text.explanation)+'</div>'+
+   '<code data-code-for="'+def.colorId+'" data-line="1" style="color:'+color+';background:'+color+'14">1&nbsp;&nbsp;'+escapeHtml(def.code.replaceAll("COLOR",color))+'</code>'+
+   '<button type="button" class="alt copySection">'+escapeHtml(t("copySection"))+'</button>'+
+   '<div class="controls">'+
+   '<label>'+escapeHtml(t("color"))+' <input type="color" value="'+color+'"></label><span></span>'+
+   '<label>'+escapeHtml(t("name"))+'</label><input type="text" data-field="name" value="'+escapeHtml(text.name)+'">'+
+   '<label>'+escapeHtml(t("explanation"))+'</label><input type="text" data-field="explanation" value="'+escapeHtml(text.explanation)+'">'+
+   '<label>'+escapeHtml(t("label"))+'</label><input type="text" data-field="label" value="'+escapeHtml(text.label)+'">'+
+   '</div></div></div>';
+  card.querySelector('input[type=color]').addEventListener("input",e=>{state.colors[def.colorId]=e.target.value;save();render();});
+  card.querySelectorAll('input[data-field]').forEach(input=>input.addEventListener("change",()=>{
+   if(!pack().sections[def.colorId])pack().sections[def.colorId]=clone(sectionText(def));
+   pack().sections[def.colorId][input.dataset.field]=input.value;save();render();
+  }));
+  card.querySelector(".copySection").addEventListener("click",e=>{e.stopPropagation();copyText(JSON.stringify(sectionForAI(def),null,2),"sectionCopied");});
+  card.addEventListener("mouseenter",()=>traceSection(def.colorId));
+  card.addEventListener("focusin",()=>traceSection(def.colorId));
+  card.addEventListener("click",e=>{if(!e.target.closest("input,button,label"))traceSection(def.colorId,".pv");});
+  box.appendChild(card);
+ });
+ const pv=document.getElementById("preview");pv.innerHTML="";
+ SECTION_DEFS.forEach(def=>{
+  const d=document.createElement("div"),color=state.colors[def.colorId];
+  d.className="pv";d.dataset.colorId=def.colorId;d.dataset.traceId=def.colorId;d.tabIndex=0;
+  d.setAttribute("role","button");d.setAttribute("aria-pressed","false");d.title=def.colorId;
+  d.style.setProperty("--trace",color);d.style.color=color;d.style.background=color+"24";
+  if(def.part==="header"){d.style.background=color;d.style.color="#000";}
+  d.textContent=sectionText(def).label;
+  d.addEventListener("mouseenter",()=>traceSection(def.colorId));
+  d.addEventListener("focus",()=>traceSection(def.colorId));
+  d.addEventListener("click",()=>traceSection(def.colorId,".card"));
+  d.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();traceSection(def.colorId,".card");}});
+  pv.appendChild(d);
+ });
+ document.getElementById("plain").value=plainCode();
+ applySearch();
+ if(activeTrace)traceSection(activeTrace);
+}
+function download(name,text,type){
+ const blob=new Blob([text],{type:type});const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function normalizePack(raw){
+ if(!raw||raw.schema!=="tina-color-code/language-pack"||!raw.language||!raw.sections)return null;
+ const code=String(raw.language.code||"").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,20);
+ if(!code)return null;
+ const base=clone(BUILTIN_PACKS.en);
+ const out={schema:"tina-color-code/language-pack",version:1,
+  language:{code:code,name:String(raw.language.name||code).slice(0,60),dir:raw.language.dir==="rtl"?"rtl":"ltr"},
+  ui:Object.assign({},base.ui),sections:clone(base.sections)};
+ if(raw.ui&&typeof raw.ui==="object")Object.keys(out.ui).forEach(k=>{if(typeof raw.ui[k]==="string")out.ui[k]=raw.ui[k];});
+ SECTION_DEFS.forEach(def=>{
+  const incoming=Array.isArray(raw.sections)?raw.sections.find(x=>x&&(x.colorId===def.colorId||x.id===def.colorId)):raw.sections[def.colorId];
+  if(!incoming)return;
+  ["name","explanation","label"].forEach(field=>{if(typeof incoming[field]==="string")out.sections[def.colorId][field]=incoming[field];});
+ });
+ return out;
+}
+document.getElementById("faBtn").onclick=()=>{state.lang="fa";save();render();};
+document.getElementById("enBtn").onclick=()=>{state.lang="en";save();render();};
+document.getElementById("importBtn").onclick=()=>document.getElementById("packFile").click();
+document.getElementById("packFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];e.target.value="";if(!file)return;
+ try{
+  const imported=normalizePack(JSON.parse(await file.text()));
+  if(!imported)throw new Error("invalid pack");
+  state.packs[imported.language.code]=imported;state.lang=imported.language.code;save();render();setStatus(t("packImported"));
+ }catch(err){setStatus(t("packError"),true);}
+});
+document.getElementById("exportPackBtn").onclick=()=>{
+ const p=clone(pack());p.schema="tina-color-code/language-pack";p.version=1;
+ download("tina-color-code-"+p.language.code+".json",JSON.stringify(p,null,2)+"\n","application/json;charset=utf-8");
+ setStatus(t("packExported"));
+};
+document.getElementById("searchInput").addEventListener("input",e=>{searchQuery=e.target.value;applySearch();});
+document.getElementById("exportManifestBtn").onclick=()=>{
+ download("tina-color-code-manifest.json",JSON.stringify(manifestData(),null,2)+"\n","application/json;charset=utf-8");
+ setStatus(t("manifestExported"));
+};
+document.getElementById("exportBtn").onclick=()=>{download("tina-radio-plain.html",plainCode(),"text/html;charset=utf-8");setStatus(t("downloaded"));};
+document.getElementById("copyBtn").onclick=()=>copyText(plainCode(),"copied");
+document.getElementById("resetBtn").onclick=()=>{SECTION_DEFS.forEach(def=>state.colors[def.colorId]=def.color);save();render();setStatus(t("resetDone"));};
+render();
+</script>
+</body>
+</html>

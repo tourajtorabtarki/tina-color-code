@@ -1,0 +1,31 @@
+name: Measured finding-speed results
+description: Report a controlled test of color-address vs conventional code navigation
+title: "[results] "
+labels: ["results"]
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Who searched (person / which AI), what code, how many parts, identical tasks?
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Time to locate each part, errors, conventional vs color-address. Raw numbers, please.
+    validations:
+      required: true
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: Without color
+      description: Did the stable ID and explanation still work when color was removed?
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Verdict
+      description: PASS / FAIL / UNKNOWN for the color-address benefit, and why.
+    validations:
+      required: true
