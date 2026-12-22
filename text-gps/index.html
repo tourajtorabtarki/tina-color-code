@@ -1,0 +1,34 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tina Text GPS v0.1</title>
+<style>body{font-family:system-ui;background:#111;color:#eee;margin:16px}
+.p{padding:10px;margin:6px 0;border-radius:8px;background:#222;cursor:pointer;border:3px solid transparent}
+.yellow{border-inline-start:10px solid #ffeb3b}.red{border-inline-start:10px solid #f44336}
+.green{border-inline-start:10px solid #4caf50}.blue{border-inline-start:10px solid #2196f3}
+.none{border-inline-start:10px solid #666}.sel{border-color:#fff}
+small{color:#bbb}button{font-size:16px;padding:10px;margin:4px;border-radius:8px}
+#out{background:#000;color:#7f7;padding:12px;white-space:pre-wrap;direction:ltr;text-align:left}</style>
+</head><body>
+<h1>🧭 Tina Text GPS</h1>
+<p>🟡 مهم ★ &nbsp; 🔴 هشدار ⚠ &nbsp; 🟢 تأییدشده ✓ &nbsp; 🔵 مرجع § — رنگ تنها نیست؛ نام و شناسه هم هست.</p>
+<button onclick="ask({color:'yellow',role:'attention'})">متن زرد مهم را پیدا کن</button>
+<button onclick="ask({role:'warning',region:'south'})">هشدار پایین صفحه</button>
+<div id="list"></div><pre id="out"></pre>
+<script src="text-gps.js"></script>
+<script>
+const list=document.getElementById('list'),out=document.getElementById('out');
+PIECES.forEach(p=>{const d=document.createElement('div');
+ d.className='p '+p.color;d.id='ui-'+p.id;
+ d.innerHTML='<b>'+p.label+'</b> '+p.text+'<br><small>'+p.id+' · '+
+  (p.source?p.source.document+' p.'+p.source.page:'UNKNOWN source')+
+  ' · '+compass(p.position.display.y)+'</small>';
+ d.onclick=()=>{document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));
+  d.classList.add('sel');
+  out.textContent=JSON.stringify({id:p.id,color:p.color,role:p.role,
+   source:sourceOf(PIECES,p.id),related:relatedElement(PIECES,p.id),
+   position:p.position},null,1);};
+ list.appendChild(d);});
+function ask(q){const r=query(PIECES,q);
+ out.textContent=JSON.stringify(r.status==='found'?{status:r.status,hits:r.hits.map(h=>h.id)}:r,null,1);
+ if(r.status==='found')document.getElementById('ui-'+r.hits[0].id).scrollIntoView({behavior:'smooth'});}
+</script></body></html>

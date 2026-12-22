@@ -1,0 +1,610 @@
+{
+ "system": "tina-text-gps",
+ "version": "0.1",
+ "layoutRevision": 1,
+ "colorRoles": {
+  "yellow": {
+   "role": "attention",
+   "label": "★ Important",
+   "fa": "مهم"
+  },
+  "red": {
+   "role": "warning",
+   "label": "⚠ Warning",
+   "fa": "هشدار"
+  },
+  "green": {
+   "role": "verified",
+   "label": "✓ Verified",
+   "fa": "تأییدشده"
+  },
+  "blue": {
+   "role": "reference",
+   "label": "§ Reference",
+   "fa": "مرجع"
+  },
+  "none": {
+   "role": "normal",
+   "label": "· Normal",
+   "fa": "معمولی"
+  }
+ },
+ "pieces": [
+  {
+   "id": "txt-001",
+   "color": "yellow",
+   "role": "attention",
+   "label": "★ Important",
+   "text": "Release date is January 15.",
+   "source": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     26
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.06
+    },
+    "readingOrder": 1
+   },
+   "compass": "north",
+   "relatedElement": "el-date",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-002",
+   "color": "none",
+   "role": "normal",
+   "label": "· Normal",
+   "text": "The team met on Monday morning.",
+   "source": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     27,
+     58
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.12
+    },
+    "readingOrder": 2
+   },
+   "compass": "north",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-003",
+   "color": "red",
+   "role": "warning",
+   "label": "⚠ Warning",
+   "text": "Warning: do not share your password.",
+   "source": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 2
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 2,
+    "charRange": [
+     0,
+     36
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.2
+    },
+    "readingOrder": 3
+   },
+   "compass": "north",
+   "relatedElement": "el-security",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-004",
+   "color": "blue",
+   "role": "reference",
+   "label": "§ Reference",
+   "text": "See section 4 of the manual.",
+   "source": {
+    "document": "doc-manual",
+    "page": 3,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-manual",
+    "page": 3,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     28
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.28
+    },
+    "readingOrder": 4
+   },
+   "compass": "north",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-005",
+   "color": "green",
+   "role": "verified",
+   "label": "✓ Verified",
+   "text": "Payment verified by the bank.",
+   "source": {
+    "document": "doc-bank",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-bank",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     29
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.36
+    },
+    "readingOrder": 5
+   },
+   "compass": "center",
+   "relatedElement": "el-payment",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-006",
+   "color": "yellow",
+   "role": "attention",
+   "label": "★ Important",
+   "text": "Budget approved: five thousand.",
+   "source": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 3
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 1,
+    "paragraph": 3,
+    "charRange": [
+     0,
+     32
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.44
+    },
+    "readingOrder": 6
+   },
+   "compass": "center",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-007",
+   "color": "none",
+   "role": "normal",
+   "label": "· Normal",
+   "text": "Moved note about the meeting room.",
+   "source": {
+    "document": "doc-plan",
+    "page": 2,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 2,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     34
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.52
+    },
+    "readingOrder": 7
+   },
+   "compass": "center",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-008",
+   "color": "red",
+   "role": "warning",
+   "label": "⚠ Warning",
+   "text": "Warning: battery is almost empty.",
+   "source": {
+    "document": "doc-device",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-device",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     33
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.6
+    },
+    "readingOrder": 8
+   },
+   "compass": "center",
+   "relatedElement": "el-battery",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-009",
+   "color": "blue",
+   "role": "reference",
+   "label": "§ Reference",
+   "text": "Reference: ISO 8601 date format.",
+   "source": {
+    "document": "doc-manual",
+    "page": 5,
+    "paragraph": 2
+   },
+   "position": {
+    "document": "doc-manual",
+    "page": 5,
+    "paragraph": 2,
+    "charRange": [
+     0,
+     32
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.68
+    },
+    "readingOrder": 9
+   },
+   "compass": "south",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-010",
+   "color": "none",
+   "role": "normal",
+   "label": "· Normal",
+   "text": "Lunch is at noon in the hall.",
+   "source": {
+    "document": "doc-plan",
+    "page": 2,
+    "paragraph": 2
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 2,
+    "paragraph": 2,
+    "charRange": [
+     0,
+     29
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.76
+    },
+    "readingOrder": 10
+   },
+   "compass": "south",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-011",
+   "color": "green",
+   "role": "verified",
+   "label": "✓ Verified",
+   "text": "Address confirmed by the post office.",
+   "source": {
+    "document": "doc-post",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-post",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     37
+    ],
+    "display": {
+     "x": 0.05,
+     "y": 0.84
+    },
+    "readingOrder": 11
+   },
+   "compass": "south",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-012",
+   "color": "yellow",
+   "role": "attention",
+   "label": "★ Important",
+   "text": "Deadline moved to Friday.",
+   "source": {
+    "document": "doc-plan",
+    "page": 2,
+    "paragraph": 3
+   },
+   "position": {
+    "document": "doc-plan",
+    "page": 2,
+    "paragraph": 3,
+    "charRange": [
+     0,
+     25
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.06
+    },
+    "readingOrder": 12
+   },
+   "compass": "north",
+   "relatedElement": "el-deadline",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-013",
+   "color": "none",
+   "role": "normal",
+   "label": "· Normal",
+   "text": "The garden gate opens at seven.",
+   "source": {
+    "document": "doc-home",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-home",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     31
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.14
+    },
+    "readingOrder": 13
+   },
+   "compass": "north",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-014",
+   "color": "red",
+   "role": "warning",
+   "label": "⚠ Warning",
+   "text": "Warning: road closed ahead.",
+   "source": {
+    "document": "doc-map",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-map",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     27
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.22
+    },
+    "readingOrder": 14
+   },
+   "compass": "north",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-015",
+   "color": "blue",
+   "role": "reference",
+   "label": "§ Reference",
+   "text": "Reference: chapter 9, page 40.",
+   "source": {
+    "document": "doc-manual",
+    "page": 9,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-manual",
+    "page": 9,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     30
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.3
+    },
+    "readingOrder": 15
+   },
+   "compass": "north",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-016",
+   "color": "green",
+   "role": "verified",
+   "label": "✓ Verified",
+   "text": "Identity verified with two factors.",
+   "source": {
+    "document": "doc-bank",
+    "page": 2,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-bank",
+    "page": 2,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     35
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.38
+    },
+    "readingOrder": 16
+   },
+   "compass": "center",
+   "relatedElement": "el-identity",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-017",
+   "color": "none",
+   "role": "normal",
+   "label": "· Normal",
+   "text": "Tea is ready in the kitchen.",
+   "source": {
+    "document": "doc-home",
+    "page": 1,
+    "paragraph": 2
+   },
+   "position": {
+    "document": "doc-home",
+    "page": 1,
+    "paragraph": 2,
+    "charRange": [
+     0,
+     28
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.46
+    },
+    "readingOrder": 17
+   },
+   "compass": "center",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-018",
+   "color": "yellow",
+   "role": "attention",
+   "label": "★ Important",
+   "text": "Ticket price doubles tomorrow.",
+   "source": {
+    "document": "doc-travel",
+    "page": 1,
+    "paragraph": 1
+   },
+   "position": {
+    "document": "doc-travel",
+    "page": 1,
+    "paragraph": 1,
+    "charRange": [
+     0,
+     30
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.54
+    },
+    "readingOrder": 18
+   },
+   "compass": "center",
+   "relatedElement": null,
+   "mappingVerified": false
+  },
+  {
+   "id": "txt-019",
+   "color": "red",
+   "role": "warning",
+   "label": "⚠ Warning",
+   "text": "Warning: do not press this button.",
+   "source": {
+    "document": "doc-device",
+    "page": 1,
+    "paragraph": 2
+   },
+   "position": {
+    "document": "doc-device",
+    "page": 1,
+    "paragraph": 2,
+    "charRange": [
+     0,
+     34
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.86
+    },
+    "readingOrder": 19
+   },
+   "compass": "south",
+   "relatedElement": "el-button",
+   "mappingVerified": true
+  },
+  {
+   "id": "txt-020",
+   "color": "none",
+   "role": "normal",
+   "label": "· Normal",
+   "text": "A note with no known source.",
+   "source": "UNKNOWN",
+   "position": {
+    "document": null,
+    "page": null,
+    "paragraph": null,
+    "charRange": [
+     0,
+     28
+    ],
+    "display": {
+     "x": 0.55,
+     "y": 0.94
+    },
+    "readingOrder": 20
+   },
+   "compass": "south",
+   "relatedElement": null,
+   "mappingVerified": false
+  }
+ ]
+}
