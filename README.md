@@ -78,6 +78,12 @@ We do **not** claim this is faster yet. Measure it:
 
 First verified measurements, positive or negative, get named here.
 
+## Gap analysis
+
+What is built, partial, and not built against the full Tina Color
+Address Architecture proposal — with prior art and the Reality Test
+plan: [GAP-ANALYSIS.md](GAP-ANALYSIS.md).
+
 ## Honest limits
 
 - Benefit for humans and AIs: **UNKNOWN** — not yet measured under
