@@ -57,7 +57,7 @@ td{padding:12px 6px;text-align:center;border-top:2px solid #ddd;line-height:1.6}
   <table>
     <tr><th>هوش مصنوعی</th><th>زرد 🟡</th><th>سبز 🟢</th></tr>
     <tr><td><b>کوپایلت</b></td><td>✅ PASS<br><code>elm_pause</code></td><td>تست نشد<br>UNKNOWN</td></tr>
-    <tr><td><b>کلود</b></td><td>✅ PASS<br>ایراد فایل را هم پیدا کرد</td><td>✅ درست گفت<br>مبهم است</td></tr>
+    <tr><td><b>کلود</b></td><td>خواندن فایل؛<br>جواب داخل فایل بود<br>تست مستقل نیست</td><td>از خواندن فایل گفت<br>مبهم است<br>(صفحه را اجرا نکرد)</td></tr>
     <tr><td><b>جمینای</b></td><td>✅ PASS<br><code>elm_pause</code></td><td>✅ درست گفت<br>مبهم است</td></tr>
     <tr><td><b>گراک</b></td><td>✅ PASS<br><code>elm_pause</code></td><td>✅ درست گفت<br>مبهم است</td></tr>
     <tr><td><b>چت‌جی‌پی‌تی</b></td><td>❌ شناسه را<br>پیدا نکرد</td><td>تست نشد<br>UNKNOWN</td></tr>
@@ -69,7 +69,7 @@ td{padding:12px 6px;text-align:center;border-top:2px solid #ddd;line-height:1.6}
 </main>
 
 <script type="application/json" id="tina-manifest">
-{"company":"Tina World Systems","name":"Tina Color Dictionary — Dam","version":"1.0",
+{"company":"Tina World Systems","name":"Tina Color Dictionary — Dam","version":"1.1",
 "rule":"color is an address; if more than one button has the color, answer AMBIGUOUS, do not guess",
 "buttons":[
 {"id":"elm_play","color":"green","name":"Play","fa":"پخش"},
@@ -95,11 +95,14 @@ buttons.forEach(btn=>{
     btn.classList.add("sel");
     const color=btn.dataset.color;
     const same=buttons.filter(b=>b.dataset.color===color);
-    let html=FA[color]+" یعنی <b>"+btn.dataset.fa+"</b> ("+btn.dataset.name+")<br>نشانی: <code>"+btn.id+"</code> ✅";
+    let html;
     if(same.length>1){
-      html+="<br>⚠️ رنگ "+FA[color]+" <b>مبهم است</b>؛ "+same.length+" دکمه دارد:<br>"+
+      html="این دکمه: <code>"+btn.id+"</code> — <b>"+btn.dataset.fa+"</b> ("+btn.dataset.name+") ✅"+
+        "<br>⚠️ ولی رنگ "+FA[color]+" به‌تنهایی <b>مبهم است</b>؛ "+same.length+" دکمه دارد:<br>"+
         same.map(b=>b.dataset.fa+" <code>"+b.id+"</code>").join("<br>")+
         "<br>حدس نمی‌زنم؛ کدام را می‌خواهی؟";
+    }else{
+      html=FA[color]+" یعنی <b>"+btn.dataset.fa+"</b> ("+btn.dataset.name+")<br>نشانی: <code>"+btn.id+"</code> ✅";
     }
     out.innerHTML=html;
   };

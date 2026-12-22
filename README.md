@@ -112,11 +112,16 @@ Pause, `elm_pause`. Green (Play / Save) and blue (Next / Previous) each
 have two buttons, so the page says **AMBIGUOUS** and does not guess.
 
 Five-AI finding test, 2026-12-22 (find the yellow button's ID; then green):
-Copilot PASS, Claude PASS (and found a flaw in the earlier file, since
-fixed), Gemini PASS, Grok PASS, ChatGPT did not find the ID. On green,
-Claude, Gemini, and Grok correctly answered ambiguous; Copilot and
-ChatGPT were not tested on green (UNKNOWN). Benefit for everyone:
-**UNKNOWN** — first the test, then the claim.
+Copilot PASS, Gemini PASS, Grok PASS, ChatGPT did not find the ID. Claude
+read the file and the answer was inside it, so his result is **not** an
+independent PASS; he did find flaws in the earlier file, since fixed
+(including the ambiguous-color message: the clicked button is known, only
+the color alone is ambiguous). On green, Claude (from reading the file),
+Gemini, and Grok correctly answered ambiguous; Copilot and ChatGPT were
+not tested on green (UNKNOWN). For testing models, use the clean version
+without the results table and without the answer text:
+[color-dictionary/test.html](color-dictionary/test.html). Benefit for
+everyone: **UNKNOWN** — first the test, then the claim.
 
 دیکشنری رنگ تینا — یک فایل کامل، بدون زیپ و بدون فایل دوم. رنگ یعنی
 نشانی: زرد یعنی مکث، `elm_pause`. سبز و آبی هر کدام دو دکمه دارند، پس
