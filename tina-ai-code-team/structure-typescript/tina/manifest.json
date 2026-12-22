@@ -1,0 +1,33 @@
+{
+  "project": "Tina AI Code Team",
+  "language": "TypeScript",
+  "program": "count/sum/min/max/even of [3,1,4,1,5,9,2,6]",
+  "expected_output": [
+    "count=8",
+    "sum=31",
+    "min=1",
+    "max=9",
+    "even=3"
+  ],
+  "parts": [
+    {
+      "id": "elm_data",
+      "color": "yellow",
+      "role": "input data",
+      "line": 2
+    },
+    {
+      "id": "elm_calc",
+      "color": "green",
+      "role": "calculation",
+      "line": 4
+    },
+    {
+      "id": "elm_display",
+      "color": "blue",
+      "role": "display result",
+      "line": 15
+    }
+  ],
+  "rule": "SCREEN <-> COLOR <-> ID <-> CODE <-> AI; color never changes behavior; AI finds a part by stable ID, humans by fixed color."
+}
