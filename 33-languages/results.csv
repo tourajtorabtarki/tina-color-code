@@ -1,0 +1,34 @@
+slug,language,group,status,environment,original_bytes,tina_bytes,package_bytes,original_sha256,tina_sha256,original_test,tina_test,original_median_wall_ms,tina_median_wall_ms,memory,human_readability,ai_navigation_accuracy
+plankalkul,Plankalkül,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+assembly,Assembly,historical,TESTED,"x86-64 GNU assembler + GCC 13.3.0 linker, libc printf",1382,1699,4653,15274bfda50f6e3b06b760d617374caec76ffaf415bc6f46564b63f6388f4d93,9d56b1610657549f6526a71fff2c7085c12bee9f4477d32ada77b440dab29a31,PASS,PASS,0.925,0.863,UNKNOWN,UNKNOWN,UNKNOWN
+fortran,Fortran,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+lisp,Lisp,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+cobol,COBOL,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+algol,ALGOL,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+basic,BASIC,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+pascal,Pascal,historical,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+c,C,systems,TESTED,GCC 13.3.0,574,1059,3149,4e59a90e35b82128af99acd838c95702ffb14d48b3f0750d1aac71bfb544cb39,c1ff77ab8aaf09b7e41a2f934da3d37d0a7d952d3ca713354fbb64548db41aaf,PASS,PASS,0.958,1.106,UNKNOWN,UNKNOWN,UNKNOWN
+prolog,Prolog,systems,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+sql,SQL,systems,TESTED,SQLite 3.45.1 (engine: SQLite),425,742,2706,93ec03a321ffee492b963a8e03fc753cb7e1f57139af393bf480195fc867ca6c,c1b31585b8eae82f3d5f8ec8c556a0111c81eff58391e9ca3b4789664786f39a,PASS,PASS,3.727,3.674,UNKNOWN,UNKNOWN,UNKNOWN
+ada,Ada,systems,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+cpp,C++,systems,TESTED,G++ 13.3.0,607,936,3073,fed417257d32828e8de33bfc0f535330da1e54d420c2125313e3c59d4692ea27,1b37aabce7f2946d2525cdd9a1dfda1d98cd1e60f622c8479134df27b46e6184,PASS,PASS,1.785,1.882,UNKNOWN,UNKNOWN,UNKNOWN
+matlab,MATLAB,systems,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+perl,Perl,systems,TESTED,Perl 5.38.2,425,857,2791,6c88f1eb254376ad32f7d72386f752de699e77af5545e4699c9d5d0b4dec2acb,58e52c3cbef3e8a77fecfed257f70f695432d31a50939272580227774ec7a09a,PASS,PASS,5.431,5.445,UNKNOWN,UNKNOWN,UNKNOWN
+haskell,Haskell,systems,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+python,Python,general,TESTED,Python 3.12.3,364,788,2672,b9c852da40d2a65688f34f5d9c5ab35c1cf58c59ade7a677c60aec1635c7e03a,0c51fcb4ad088c0d3e52ef239efeb0cbce9f8ab791b7997a6f444ebb83acd424,PASS,PASS,26.917,27.796,UNKNOWN,UNKNOWN,UNKNOWN
+r,R,general,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+java,Java,general,TESTED,OpenJDK Temurin 17.0.21.1,655,1016,3244,9c2421043a704a3edccba2dff165beee309fdc8d27c79e72aa2f7b5aa9a8bdd3,1c86e201cbb58054917ff94e3e807aea2a7fea66049a3ef727f477ef35118076,PASS,PASS,58.799,53.457,UNKNOWN,UNKNOWN,UNKNOWN
+javascript,JavaScript,general,TESTED,Node.js v24.22.1,415,830,2770,0edfdd861afc9a9c79cb0b65ed09905917caa6e0493c20c0336d55e11839f056,f9911400ba2153bbc0febd653d7be94f10c446aff76d29614f1818b134c01ee6,PASS,PASS,95.169,84.901,UNKNOWN,UNKNOWN,UNKNOWN
+php,PHP,general,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+ruby,Ruby,general,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+csharp,C#,general,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+scala,Scala,general,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+clojure,Clojure,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+go,Go,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+rust,Rust,newer,TESTED,rustc 1.100.1,561,947,3038,9646e968a20c6e75832f98bbb3413701a83bf0fb562c86941e3b62ee13e01959,92669d7f92e50989b60cb233a1eb4137c429ef9f8a3f98b4878d697e9b998caa,PASS,PASS,1.232,1.174,UNKNOWN,UNKNOWN,UNKNOWN
+kotlin,Kotlin,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+typescript,TypeScript,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+julia,Julia,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+swift,Swift,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+zig,Zig,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
+mojo,Mojo,newer,NOT STARTED,not available in stage-1 build environment,,,,,,UNKNOWN,UNKNOWN,,,UNKNOWN,UNKNOWN,UNKNOWN
