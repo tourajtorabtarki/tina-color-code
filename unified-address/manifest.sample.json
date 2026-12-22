@@ -1,0 +1,1115 @@
+{
+  "system": "Tina Unified Address",
+  "version": "0.5",
+  "status": "ARCHIVED / NOT DEPLOYED",
+  "instanceId": "inst-1-5c759ec3",
+  "layoutRevision": 39,
+  "viewport": {
+    "width": 1200,
+    "height": 1316
+  },
+  "experimentalNamespaces": {
+    "txt": "text piece",
+    "elm": "visual element"
+  },
+  "screenCheck": {
+    "status": "agree",
+    "mismatches": []
+  },
+  "documents": [
+    {
+      "id": "doc-plan",
+      "contentHash": "374ae480",
+      "charLength": 186,
+      "pages": 1,
+      "paragraphs": 6,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-manual",
+      "contentHash": "c4cf4bf1",
+      "charLength": 94,
+      "pages": 1,
+      "paragraphs": 3,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-bank",
+      "contentHash": "bcdf6c19",
+      "charLength": 66,
+      "pages": 1,
+      "paragraphs": 2,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-device",
+      "contentHash": "b6f12bb0",
+      "charLength": 69,
+      "pages": 1,
+      "paragraphs": 2,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-post",
+      "contentHash": "ade53cfe",
+      "charLength": 37,
+      "pages": 1,
+      "paragraphs": 1,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-home",
+      "contentHash": "af106753",
+      "charLength": 80,
+      "pages": 1,
+      "paragraphs": 3,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-map",
+      "contentHash": "1903a76",
+      "charLength": 27,
+      "pages": 1,
+      "paragraphs": 1,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    },
+    {
+      "id": "doc-travel",
+      "contentHash": "d41d041",
+      "charLength": 30,
+      "pages": 1,
+      "paragraphs": 1,
+      "evidence": "content-registered",
+      "provenance": "UNKNOWN"
+    }
+  ],
+  "tombstones": [],
+  "elements": [
+    {
+      "stableId": "elm_play",
+      "type": "element",
+      "name": "Play",
+      "color": "green",
+      "label": "✓ Verified",
+      "role": "verified",
+      "position": {
+        "x": 0,
+        "y": 0.060790273556231005,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.09666666666666666,
+          "y": 0.08358662613981763
+        },
+        "compass": "North-West"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_pause",
+      "type": "element",
+      "name": "Pause",
+      "color": "yellow",
+      "label": "★ Important",
+      "role": "attention",
+      "position": {
+        "x": 0.2,
+        "y": 0.060790273556231005,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.2966666666666667,
+          "y": 0.08358662613981763
+        },
+        "compass": "North-West"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_stop",
+      "type": "element",
+      "name": "Stop",
+      "color": "red",
+      "label": "⚠ Warning",
+      "role": "warning",
+      "position": {
+        "x": 0.4,
+        "y": 0.060790273556231005,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.4966666666666667,
+          "y": 0.08358662613981763
+        },
+        "compass": "North"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_next",
+      "type": "element",
+      "name": "Next",
+      "color": "blue",
+      "label": "§ Reference",
+      "role": "reference",
+      "position": {
+        "x": 0.6,
+        "y": 0.060790273556231005,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.6966666666666667,
+          "y": 0.08358662613981763
+        },
+        "compass": "North-East"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_prev",
+      "type": "element",
+      "name": "Previous",
+      "color": "blue",
+      "label": "§ Reference",
+      "role": "reference",
+      "position": {
+        "x": 0.8,
+        "y": 0.060790273556231005,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.8966666666666667,
+          "y": 0.08358662613981763
+        },
+        "compass": "North-East"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_like",
+      "type": "element",
+      "name": "Like",
+      "color": "pink",
+      "label": "● Action",
+      "role": "action",
+      "position": {
+        "x": 0,
+        "y": 0.11246200607902736,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.09666666666666666,
+          "y": 0.135258358662614
+        },
+        "compass": "North-West"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_share",
+      "type": "element",
+      "name": "Share",
+      "color": "teal",
+      "label": "● Action",
+      "role": "action",
+      "position": {
+        "x": 0.2,
+        "y": 0.11246200607902736,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.2966666666666667,
+          "y": 0.135258358662614
+        },
+        "compass": "North-West"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_save",
+      "type": "element",
+      "name": "Save",
+      "color": "green",
+      "label": "✓ Verified",
+      "role": "verified",
+      "position": {
+        "x": 0.4,
+        "y": 0.11246200607902736,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.4966666666666667,
+          "y": 0.135258358662614
+        },
+        "compass": "North"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_help",
+      "type": "element",
+      "name": "Help",
+      "color": "purple",
+      "label": "● Action",
+      "role": "action",
+      "position": {
+        "x": 0.6,
+        "y": 0.11246200607902736,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.6966666666666667,
+          "y": 0.135258358662614
+        },
+        "compass": "North-East"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "elm_home",
+      "type": "element",
+      "name": "Home",
+      "color": "orange",
+      "label": "● Action",
+      "role": "action",
+      "position": {
+        "x": 0.8,
+        "y": 0.11246200607902736,
+        "width": 0.19333333333333333,
+        "height": 0.04559270516717325,
+        "center": {
+          "x": 0.8966666666666667,
+          "y": 0.135258358662614
+        },
+        "compass": "North-East"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": null,
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "live-measured"
+    },
+    {
+      "stableId": "txt_001",
+      "type": "text",
+      "name": null,
+      "color": "yellow",
+      "label": "★ Important",
+      "role": "attention",
+      "position": {
+        "x": 0,
+        "y": 0.24012158054711247,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.2530395136778116
+        },
+        "compass": "North"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Release date is January 15.",
+      "source": {
+        "doc": "doc-plan",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 27,
+        "readingOrder": 1,
+        "documentHash": "374ae480"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_002",
+      "type": "text",
+      "name": null,
+      "color": "none",
+      "label": "· Normal",
+      "role": "normal",
+      "position": {
+        "x": 0,
+        "y": 0.270516717325228,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.2834346504559271
+        },
+        "compass": "North"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "The team met on Monday.",
+      "source": {
+        "doc": "doc-plan",
+        "page": 1,
+        "paragraph": 2,
+        "charStart": 29,
+        "charEnd": 52,
+        "readingOrder": 2,
+        "documentHash": "374ae480"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_003",
+      "type": "text",
+      "name": null,
+      "color": "red",
+      "label": "⚠ Warning",
+      "role": "warning",
+      "position": {
+        "x": 0,
+        "y": 0.3009118541033435,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.3138297872340426
+        },
+        "compass": "North"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Warning: do not share your password.",
+      "source": {
+        "doc": "doc-plan",
+        "page": 1,
+        "paragraph": 3,
+        "charStart": 54,
+        "charEnd": 90,
+        "readingOrder": 3,
+        "documentHash": "374ae480"
+      },
+      "sourceStatus": "declared",
+      "relations": [
+        {
+          "to": "elm_help",
+          "kind": "explains",
+          "evidence": "recorded",
+          "proof": {
+            "method": "authored-mapping",
+            "ref": "demo-data.js RELATIONS txt_003->elm_help",
+            "detail": "endpoint mapping recorded in cited file and read by system; relation kind not checked",
+            "semanticKindChecked": false,
+            "fromHash": "85f676fe",
+            "toHash": "ed458b2d"
+          }
+        }
+      ],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_004",
+      "type": "text",
+      "name": null,
+      "color": "blue",
+      "label": "§ Reference",
+      "role": "reference",
+      "position": {
+        "x": 0,
+        "y": 0.331306990881459,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.3442249240121581
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "See section 4 of the manual.",
+      "source": {
+        "doc": "doc-manual",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 28,
+        "readingOrder": 4,
+        "documentHash": "c4cf4bf1"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_005",
+      "type": "text",
+      "name": null,
+      "color": "green",
+      "label": "✓ Verified",
+      "role": "verified",
+      "position": {
+        "x": 0,
+        "y": 0.3617021276595745,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.3746200607902736
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Payment verified by the bank.",
+      "source": {
+        "doc": "doc-bank",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 29,
+        "readingOrder": 5,
+        "documentHash": "bcdf6c19"
+      },
+      "sourceStatus": "declared",
+      "relations": [
+        {
+          "to": "elm_save",
+          "kind": "confirms",
+          "evidence": "recorded",
+          "proof": {
+            "method": "authored-mapping",
+            "ref": "demo-data.js RELATIONS txt_005->elm_save",
+            "detail": "endpoint mapping recorded in cited file and read by system; relation kind not checked",
+            "semanticKindChecked": false,
+            "fromHash": "624668b9",
+            "toHash": "3319d2d8"
+          }
+        }
+      ],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_006",
+      "type": "text",
+      "name": null,
+      "color": "yellow",
+      "label": "★ Important",
+      "role": "attention",
+      "position": {
+        "x": 0,
+        "y": 0.39209726443769,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.4050151975683891
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Budget approved: five thousand.",
+      "source": {
+        "doc": "doc-plan",
+        "page": 1,
+        "paragraph": 4,
+        "charStart": 92,
+        "charEnd": 123,
+        "readingOrder": 6,
+        "documentHash": "374ae480"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_007",
+      "type": "text",
+      "name": null,
+      "color": "none",
+      "label": "· Normal",
+      "role": "normal",
+      "position": {
+        "x": 0,
+        "y": 0.42249240121580545,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.43541033434650456
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Moved note about the meeting room.",
+      "source": {
+        "doc": "doc-plan",
+        "page": 1,
+        "paragraph": 5,
+        "charStart": 125,
+        "charEnd": 159,
+        "readingOrder": 7,
+        "documentHash": "374ae480"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_008",
+      "type": "text",
+      "name": null,
+      "color": "red",
+      "label": "⚠ Warning",
+      "role": "warning",
+      "position": {
+        "x": 0,
+        "y": 0.45288753799392095,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.46580547112462006
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Warning: battery is almost empty.",
+      "source": {
+        "doc": "doc-device",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 33,
+        "readingOrder": 8,
+        "documentHash": "b6f12bb0"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_009",
+      "type": "text",
+      "name": null,
+      "color": "blue",
+      "label": "§ Reference",
+      "role": "reference",
+      "position": {
+        "x": 0,
+        "y": 0.48328267477203646,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.49620060790273557
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Reference: ISO 8601 date format.",
+      "source": {
+        "doc": "doc-manual",
+        "page": 1,
+        "paragraph": 2,
+        "charStart": 30,
+        "charEnd": 62,
+        "readingOrder": 9,
+        "documentHash": "c4cf4bf1"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_010",
+      "type": "text",
+      "name": null,
+      "color": "none",
+      "label": "· Normal",
+      "role": "normal",
+      "position": {
+        "x": 0,
+        "y": 0.513677811550152,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.5265957446808511
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Lunch is at noon.",
+      "source": {
+        "doc": "doc-home",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 17,
+        "readingOrder": 10,
+        "documentHash": "af106753"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_011",
+      "type": "text",
+      "name": null,
+      "color": "green",
+      "label": "✓ Verified",
+      "role": "verified",
+      "position": {
+        "x": 0,
+        "y": 0.5440729483282675,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.5569908814589666
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Address confirmed by the post office.",
+      "source": {
+        "doc": "doc-post",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 37,
+        "readingOrder": 11,
+        "documentHash": "ade53cfe"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_012",
+      "type": "text",
+      "name": null,
+      "color": "yellow",
+      "label": "★ Important",
+      "role": "attention",
+      "position": {
+        "x": 0,
+        "y": 0.574468085106383,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.5873860182370821
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Deadline moved to Friday.",
+      "source": {
+        "doc": "doc-plan",
+        "page": 1,
+        "paragraph": 6,
+        "charStart": 161,
+        "charEnd": 186,
+        "readingOrder": 12,
+        "documentHash": "374ae480"
+      },
+      "sourceStatus": "declared",
+      "relations": [
+        {
+          "to": "elm_next",
+          "kind": "relates",
+          "evidence": "recorded",
+          "proof": {
+            "method": "authored-mapping",
+            "ref": "demo-data.js RELATIONS txt_012->elm_next",
+            "detail": "endpoint mapping recorded in cited file and read by system; relation kind not checked",
+            "semanticKindChecked": false,
+            "fromHash": "5d95e668",
+            "toHash": "68707494"
+          }
+        }
+      ],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_013",
+      "type": "text",
+      "name": null,
+      "color": "none",
+      "label": "· Normal",
+      "role": "normal",
+      "position": {
+        "x": 0,
+        "y": 0.6048632218844985,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.6177811550151976
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "The garden gate opens at seven.",
+      "source": {
+        "doc": "doc-home",
+        "page": 1,
+        "paragraph": 2,
+        "charStart": 19,
+        "charEnd": 50,
+        "readingOrder": 13,
+        "documentHash": "af106753"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_014",
+      "type": "text",
+      "name": null,
+      "color": "red",
+      "label": "⚠ Warning",
+      "role": "warning",
+      "position": {
+        "x": 0,
+        "y": 0.6352583586626139,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.648176291793313
+        },
+        "compass": "Center"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Warning: road closed ahead.",
+      "source": {
+        "doc": "doc-map",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 27,
+        "readingOrder": 14,
+        "documentHash": "1903a76"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_015",
+      "type": "text",
+      "name": null,
+      "color": "blue",
+      "label": "§ Reference",
+      "role": "reference",
+      "position": {
+        "x": 0,
+        "y": 0.6656534954407295,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.6785714285714286
+        },
+        "compass": "South"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Reference: chapter 9, page 40.",
+      "source": {
+        "doc": "doc-manual",
+        "page": 1,
+        "paragraph": 3,
+        "charStart": 64,
+        "charEnd": 94,
+        "readingOrder": 15,
+        "documentHash": "c4cf4bf1"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_016",
+      "type": "text",
+      "name": null,
+      "color": "green",
+      "label": "✓ Verified",
+      "role": "verified",
+      "position": {
+        "x": 0,
+        "y": 0.6960486322188449,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.708966565349544
+        },
+        "compass": "South"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Identity verified with two factors.",
+      "source": {
+        "doc": "doc-bank",
+        "page": 1,
+        "paragraph": 2,
+        "charStart": 31,
+        "charEnd": 66,
+        "readingOrder": 16,
+        "documentHash": "bcdf6c19"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_017",
+      "type": "text",
+      "name": null,
+      "color": "none",
+      "label": "· Normal",
+      "role": "normal",
+      "position": {
+        "x": 0,
+        "y": 0.7264437689969605,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.7393617021276596
+        },
+        "compass": "South"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Tea is ready in the kitchen.",
+      "source": {
+        "doc": "doc-home",
+        "page": 1,
+        "paragraph": 3,
+        "charStart": 52,
+        "charEnd": 80,
+        "readingOrder": 17,
+        "documentHash": "af106753"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_018",
+      "type": "text",
+      "name": null,
+      "color": "yellow",
+      "label": "★ Important",
+      "role": "attention",
+      "position": {
+        "x": 0,
+        "y": 0.756838905775076,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.7697568389057751
+        },
+        "compass": "South"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Ticket price doubles tomorrow.",
+      "source": {
+        "doc": "doc-travel",
+        "page": 1,
+        "paragraph": 1,
+        "charStart": 0,
+        "charEnd": 30,
+        "readingOrder": 18,
+        "documentHash": "d41d041"
+      },
+      "sourceStatus": "declared",
+      "relations": [],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_019",
+      "type": "text",
+      "name": null,
+      "color": "red",
+      "label": "⚠ Warning",
+      "role": "warning",
+      "position": {
+        "x": 0,
+        "y": 0.7872340425531915,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.8001519756838906
+        },
+        "compass": "South"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "Warning: do not press this button.",
+      "source": {
+        "doc": "doc-device",
+        "page": 1,
+        "paragraph": 2,
+        "charStart": 35,
+        "charEnd": 69,
+        "readingOrder": 19,
+        "documentHash": "b6f12bb0"
+      },
+      "sourceStatus": "declared",
+      "relations": [
+        {
+          "to": "elm_stop",
+          "kind": "warns-about",
+          "evidence": "recorded",
+          "proof": {
+            "method": "authored-mapping",
+            "ref": "demo-data.js RELATIONS txt_019->elm_stop",
+            "detail": "endpoint mapping recorded in cited file and read by system; relation kind not checked",
+            "semanticKindChecked": false,
+            "fromHash": "424d4c6a",
+            "toHash": "b1544ee6"
+          }
+        }
+      ],
+      "revision": 1,
+      "evidence": "declared"
+    },
+    {
+      "stableId": "txt_020",
+      "type": "text",
+      "name": null,
+      "color": "none",
+      "label": "· Normal",
+      "role": "normal",
+      "position": {
+        "x": 0,
+        "y": 0.817629179331307,
+        "width": 0.9866666666666667,
+        "height": 0.025835866261398176,
+        "center": {
+          "x": 0.49333333333333335,
+          "y": 0.8305471124620061
+        },
+        "compass": "South"
+      },
+      "positionSource": "live-measured",
+      "visible": true,
+      "text": "A note with no known source.",
+      "source": null,
+      "sourceStatus": "UNKNOWN",
+      "relations": [],
+      "revision": 1,
+      "evidence": "UNKNOWN"
+    }
+  ],
+  "contentHash": "bbd9f233"
+}

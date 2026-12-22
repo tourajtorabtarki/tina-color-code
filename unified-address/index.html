@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tina Unified Address v0.5</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:16px;background:#111;color:#eee}
+button{border:0;border-radius:10px;padding:14px 10px;margin:4px;font-weight:700;cursor:pointer;color:#111;min-width:18%}
+.green{background:#4caf50}.yellow{background:#ffeb3b}.red{background:#f44336;color:#fff}
+.blue{background:#2196f3;color:#fff}.pink{background:#f48fb1}.teal{background:#4db6ac}
+.purple{background:#ba68c8}.orange{background:#ffb74d}
+.piece{padding:6px 10px;margin:4px;border-radius:8px;background:#222;cursor:pointer}
+.piece.yellow{border-left:8px solid #ffeb3b}.piece.red{border-left:8px solid #f44336}
+.piece.green{border-left:8px solid #4caf50}.piece.blue{border-left:8px solid #2196f3}
+small{opacity:.75} pre{white-space:pre-wrap;background:#000;padding:10px;border-radius:8px}
+input{padding:10px;border-radius:8px;width:60%}
+</style></head><body>
+<h1>🧭 Tina Unified Address v0.5</h1>
+<p>Color + stable ID + <b>live-measured</b> position + source. Identity never changes.
+Status: ARCHIVED / NOT DEPLOYED. Features frozen. Benefit: UNKNOWN. Relationship labels referenced/recorded do not prove semantic truth.</p>
+<div id="buttons"></div>
+<h2>Text pieces</h2><div id="texts"></div>
+<div id="bottom"></div>
+<h2>Search (human / AI)</h2>
+<input id="q" placeholder="yellow / warning / elm_play / Play">
+<button onclick="search()">Find</button>
+<button onclick="moveStop()">Move Stop down</button>
+<button onclick="verifyScreen()">Verify manifest vs screen</button>
+<button onclick="downloadManifest()">Download AI manifest</button>
+<pre id="out">Select a button or text piece.</pre>
+<script src="lib/visual-gps.js"></script>
+<script src="lib/text-gps.js"></script>
+<script src="unified.js"></script><script src="demo-data.js"></script>
+<script>
+/* Tombstones persist across restarts (removed IDs never reused). */
+let restored=null;
+try{restored=JSON.parse(localStorage.getItem('tina-unified-state')||'null');}catch(e){}
+const sys=TinaDemoData.seed(TinaUnified.createSystem(
+  restored?{restore:restored}:{}),{skipExisting:!!restored});
+const out=document.getElementById('out');
+function persist(){try{localStorage.setItem('tina-unified-state',
+  JSON.stringify(sys.exportState()));}catch(e){}}
+function show(id){sys.measureAll();const e=sys.get(id);
+ out.textContent=JSON.stringify({id:e.id,type:e.type,color:e.color,label:e.label,
+  position:e.position,positionSource:e.positionSource,
+  source:sys.sourceOf(id),relations:e.relations,revision:e.revision},null,2);}
+function render(){
+ const b=document.getElementById('buttons');b.innerHTML='';
+ sys.all().filter(e=>e.type==='element').forEach(e=>{
+  const btn=document.createElement('button');btn.className=e.color;
+  btn.id=e.id;btn.dataset.tinaId=e.id;btn.dataset.tinaColor=e.color;btn.setAttribute('data-testid',e.id);btn.setAttribute('data-tina-color',e.color);
+  btn.textContent=e.label.split(' ')[0]+' '+e.name;btn.title=e.id;
+  btn.onclick=()=>{show(e.id);out.textContent+='\nAction: '+e.action;};
+  b.appendChild(btn);});
+ const t=document.getElementById('texts');t.innerHTML='';
+ sys.all().filter(e=>e.type==='text').forEach(e=>{
+  const d=document.createElement('div');d.className='piece '+e.color;
+  d.id=e.id;d.dataset.tinaId=e.id;d.dataset.tinaColor=e.color;d.setAttribute('data-testid',e.id);d.setAttribute('data-tina-color',e.color);
+  d.innerHTML=e.label+' — '+e.text+' <small>'+e.id+'</small>';
+  d.onclick=()=>show(e.id);t.appendChild(d);});
+ /* Bind AFTER stable IDs are in the page; positions measured live.
+    Resize/Mutation observers keep the manifest in sync with the screen. */
+ sys.bindDom(document); persist();
+}
+function search(){const q=document.getElementById('q').value.trim();
+ const query=/^(txt|elm)_/.test(q)?{id:q}:['yellow','red','green','blue'].includes(q)?{color:q}:
+ ['attention','warning','verified','reference'].includes(q)?{role:q}:{text:q};
+ sys.measureAll();
+ const r=sys.identify(query);
+ out.textContent=r.status==='ok'?JSON.stringify(r.element,null,2):
+  r.status==='ambiguous'?'AMBIGUOUS — '+r.matches.length+' matches: '+r.matches.map(m=>m.id).join(', '):'NOT FOUND';}
+function moveStop(){const el=document.getElementById('elm_stop');
+ document.getElementById('bottom').appendChild(el); /* real DOM move */
+ sys.measureAll();show('elm_stop');
+ out.textContent+='\nMoved in the page. ID unchanged: elm_stop';}
+function verifyScreen(){const v=sys.verifyAgainstDom();
+ out.textContent=v.status==='agree'
+  ?'AGREE — manifest matches the live screen (position, exact text, color incl. inline, visibility).'
+  :'DISAGREE — '+JSON.stringify(v.mismatches,null,2);}
+function downloadManifest(){const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(sys.manifest(),null,2)],{type:'application/json'}));
+ a.download='tina-unified-manifest.json';a.click();}
+render();
+</script></body></html>
