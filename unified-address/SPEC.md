@@ -1,4 +1,4 @@
-# Tina Unified Address System v0.5 — Specification
+# Tina Unified Address System v0.6 — Specification
 
 Status: **ARCHIVED / NOT DEPLOYED**. **Features frozen** (review
 round 4). Benefit: **UNKNOWN** — no controlled human/AI comparison
@@ -43,6 +43,23 @@ tests will not answer that question.
   unread/unfound mappings are `declared`, and unassessed relations
   are `unassessed`. Every assessed proof records
   `semanticKindChecked: false`.
+- Claude change-integrity audit of v0.5: **7 PASS / 9 FAIL /
+  0 UNKNOWN**, including a deletion bug the earlier rounds missed:
+  text/button deleted from the screen could still read `agree` and
+  the manifest `current` after remeasuring, because
+  `verifyAgainstDom()` only reported a missing registered item
+  while it still held a stored position and `measureAll()` clears
+  that position. That changed the DOM-sync verdict to FAIL.
+- v0.6 fixes the deletion bug only (features otherwise frozen).
+  Deletion regression was written first
+  (`tests/test_regression_deletion.js`, **1/7 on v0.5**, then
+  **7/7**): `verifyAgainstDom()` reports **any** registered item
+  missing from the page, even after its position has been cleared;
+  `measureAll()` invalidates relations touching a missing item
+  (they stay invalidated if the element returns, until reassessed);
+  a missing item's manifest evidence is `UNKNOWN`, its
+  `screenCheck` disagrees, and no manifest spanning the deletion
+  reads `current`.
 
 ## What it connects (nothing rebuilt)
 - **Tina Global Code v0.2 Candidate** (original untouched): ID
@@ -68,7 +85,10 @@ tests will not answer that question.
    AND **exact** on-screen text (appended/prepended words disagree)
    AND color (class + `data-tina-color` + **inline
    background/border color**, canonicalized by name/hex/rgb) AND
-   visibility state, without updating state. This is **DOM/page-
+   visibility state, without updating state. Any registered item
+   **missing from the page** disagrees, even after `measureAll()`
+   cleared its stored position; measuring also invalidates
+   relations touching a missing item. This is **DOM/page-
    structure sync, not proof of what is visually rendered**; see
    "Screen-check limits" below.
 4. **Text Address** — documents register ONLY with verifiable
@@ -122,7 +142,8 @@ window globals and script order (round-2 S1).
 ## Tests (2026-12-21, this machine; no headless browser available —
 DOM-simulation harness with the same interface bindDom uses live;
 reviewer separately confirmed v0.3/v0.4 load/render/compass in a
-real browser; v0.5 real-browser run UNKNOWN)
+real browser; v0.6 real-browser run UNKNOWN)
+- Deletion regression: **7/7 PASS** (1/7 against v0.5)
 - Review round-4 regression: **6/6 PASS** (0/6 against v0.4)
 - Review round-3 regression: **10/10 PASS** (0/10 against v0.3)
 - Review round-2 regression: **10/10 PASS**
@@ -138,7 +159,12 @@ real browser; v0.5 real-browser run UNKNOWN)
   `verified`), exact-token references, content-registered documents
   with exact-quote citations, manifest screen check, tombstones,
   imports: **PASS** for the narrow claims stated (DOM simulation;
-  v0.5 real-browser/phone **UNKNOWN**)
+  v0.6 real-browser/phone **UNKNOWN**)
+- Code changes (function change/move/delete/shared): **FAIL**,
+  out of scope — see "Code changes are out of scope" above. The
+  remaining Claude audit FAILs (stylesheet recolor, unauthorized
+  screen+registry change, what-changed report, restore) are
+  likewise documented limits, not fixed here.
 - Semantic relationship truth/kind: **UNKNOWN / not claimed**.
   `referenced` and `recorded` deliberately do not establish it.
 - Human/AI benefit A/B/C vs accessibility tree: **UNKNOWN** —
@@ -173,6 +199,27 @@ Source checking has a separate limit: demo documents are built from
 the same strings that cite them, so an exact quote proves internal
 consistency with registered content, not external origin.
 **Source provenance remains UNKNOWN** unless independently established.
+
+## Code changes are out of scope
+
+**Code changes are out of scope.** Tina stores an action
+description (such as "stops"), with **no link to the code** that
+runs and no file/line code links in the manifest. The Claude
+change-integrity audit therefore scored these **FAIL**, and they
+remain FAIL — documented, not claimed:
+
+- **Function change** — new click behavior still reads `agree`.
+- **Function move** (function moved to another file) — no code
+  location is tracked, so the move is invisible.
+- **Function delete** (deleted function) — the old action
+  description remains and can read `current`.
+- **Shared function** — one function shared by several buttons is
+  not represented; its dependents are not identified.
+
+Treating that link as real would be new work (a verified
+element→code mapping), not a small fix. Until then, no
+code-change detection, code tracking, or code-search speedup is
+claimed.
 
 ## Limits
 Experimental namespaces are proposals, not registered; no new

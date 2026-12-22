@@ -1,9 +1,17 @@
 "use strict";
-/* Tina Unified Address System v0.5 — ARCHIVED / NOT DEPLOYED
+/* Tina Unified Address System v0.6 — ARCHIVED / NOT DEPLOYED
    Light connector: Global Code identity grammar + Color Address +
    Visual GPS + Text GPS. Identity != display.
    v0.2-v0.4 fixed review rounds 1-3. v0.5 only relabels
    relationship evidence after round 4; features remain frozen.
+   v0.6 fixes the Claude change-integrity deletion bug (audit
+   7 PASS / 9 FAIL): a registered item deleted from the screen
+   still read "agree"/"current" after remeasuring cleared its
+   stored position. Now verifyAgainstDom reports ANY registered
+   item missing from the page, measureAll invalidates relations
+   touching a missing item, and a missing item's manifest
+   evidence is UNKNOWN. Code changes are out of scope (see SPEC):
+   no link to the code that runs is stored or claimed.
    Round 3 context:
    reproduced first as tests/test_regression_review3.js (0/10 on v0.3):
    - relationship evidence is never "verified": an exact-token
@@ -295,12 +303,14 @@
         throw new Error("ID collision / non-reuse: " + id);
     }
     function invalidateRelationsTouching(id, reason) {
+      let n = 0;
       for (const rec of items.values())
         for (const rel of rec.relations)
           if ((rec.id === id || rel.to === id) &&
               (["referenced", "recorded", "declared"].includes(rel.evidence))) {
-            rel.evidence = "invalidated"; rel.invalidatedReason = reason;
+            rel.evidence = "invalidated"; rel.invalidatedReason = reason; n++;
           }
+      return n;
     }
     function snapshot(rec) { return copy(rec); }
 
@@ -477,9 +487,20 @@
           }
         }
         for (const rec of items.values())
-          if (!seen.has(rec.id) && rec.positionSource !== "missing-from-dom") {
-            rec.position = null; rec.positionSource = "missing-from-dom";
-            rec.visible = false; changed = true;
+          if (!seen.has(rec.id)) {
+            /* Deleted from the screen (or never rendered): clear the
+               address AND invalidate relations touching it. Done on
+               every measure, not only the transition, so a relation
+               assessed while the item was already missing cannot
+               survive into a manifest. If the element returns, the
+               relations stay invalidated until reassessed. */
+            if (invalidateRelationsTouching(rec.id,
+                  "endpoint missing from DOM")) changed = true;
+            if (rec.positionSource !== "missing-from-dom" || rec.position ||
+                rec.visible !== false) {
+              rec.position = null; rec.positionSource = "missing-from-dom";
+              rec.visible = false; changed = true;
+            }
           }
         if (changed) revision++;
         return { status: "ok", measured: seen.size };
@@ -541,8 +562,12 @@
                 : attrColor || classColors.join(",") || null,
               registry: rec.color });
         }
+        /* ANY registered item absent from the page disagrees —
+           even after measureAll() cleared its stored position
+           (the v0.5 deletion bug: deleted text/button read
+           "agree" and the manifest read "current"). */
         for (const rec of items.values())
-          if (!seen.has(rec.id) && rec.position)
+          if (!seen.has(rec.id))
             mismatches.push({ id: rec.id, reason: "in registry, missing from DOM" });
         return { status: mismatches.length ? "disagree" : "agree", mismatches };
       },
@@ -582,11 +607,12 @@
           source: e.sourceStatus === "declared" ? copy(e.source) : null,
           sourceStatus: e.sourceStatus,
           relations: copy(e.relations), revision: e.revision,
-          evidence: e.type === "text"
+          evidence: e.positionSource === "missing-from-dom" ? "UNKNOWN"
+            : e.type === "text"
             ? (e.sourceStatus === "declared" ? "declared" : "UNKNOWN")
             : (e.positionSource === "live-measured" ? "live-measured" : "UNKNOWN")
         }));
-        const body = { system: "Tina Unified Address", version: "0.5",
+        const body = { system: "Tina Unified Address", version: "0.6",
           status: "ARCHIVED / NOT DEPLOYED", instanceId,
           layoutRevision: revision, viewport: measuredViewport,
           experimentalNamespaces: EXPERIMENTAL, screenCheck,
@@ -621,7 +647,7 @@
       },
 
       exportState() {
-        return { version: "0.5", tombstones: [...tombstones],
+        return { version: "0.6", tombstones: [...tombstones],
                  liveIds: [...items.keys()] };
       }
     };

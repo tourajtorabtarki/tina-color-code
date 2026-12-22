@@ -1,4 +1,4 @@
-# Tina Unified Address System v0.5
+# Tina Unified Address System v0.6
 
 ARCHIVED / NOT DEPLOYED. **Features frozen** after review round 4.
 Next step is not more internal tests: `ABC-TEST-PLAN.md` prepares
@@ -13,7 +13,12 @@ color, a **live-measured** position, and a source link. v0.5 only
 relabels relationship evidence after review round 4: lexical
 mentions are `referenced`, endpoint mappings found in a file/DOM
 are `recorded`, and relationship evidence is never `verified`
-because semantic kind/truth is not checked. Screen-check limits
+because semantic kind/truth is not checked. v0.6 fixes the Claude
+change-integrity deletion bug (audit 7 PASS / 9 FAIL): an item
+deleted from the screen now disagrees after remeasuring, its
+relations are invalidated, and no manifest spanning the deletion
+reads `current`. Code changes are out of scope — no link to the
+code that runs is stored or claimed (SPEC.md). Screen-check limits
 are documented in SPEC.md.
 
 ## Run locally
@@ -28,6 +33,7 @@ under Node the system reads `demo-data.js` and labels them
 
 ## Tests
 ```
+node tests/test_regression_deletion.js # Claude deletion bug, 7/7
 node tests/test_regression_review4.js  # reviewer round-4 FAILs, 6/6
 node tests/test_regression_review3.js  # reviewer round-3 FAILs, 10/10
 node tests/test_regression_review2.js  # reviewer round-2 FAILs, 10/10

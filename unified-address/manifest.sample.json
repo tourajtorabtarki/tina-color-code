@@ -1,8 +1,8 @@
 {
   "system": "Tina Unified Address",
-  "version": "0.5",
+  "version": "0.6",
   "status": "ARCHIVED / NOT DEPLOYED",
-  "instanceId": "inst-1-5c759ec3",
+  "instanceId": "inst-1-53a64458",
   "layoutRevision": 39,
   "viewport": {
     "width": 1200,
@@ -1111,5 +1111,5 @@
       "evidence": "UNKNOWN"
     }
   ],
-  "contentHash": "bbd9f233"
+  "contentHash": "6b7fb490"
 }
